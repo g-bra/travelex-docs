@@ -7,16 +7,23 @@
 
 | Campo | Valor |
 |---|---|
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 2026-04-17 |
 | Status | Em elaboração |
 | Autoria | Guardline |
+
+## Histórico de alterações
+
+| Versão | Data | Autor | Alterações |
+|---|---|---|---|
+| 0.1 | 2026-04-17 | Guardline | Versão inicial. |
+| 0.2 | 2026-04-17 | Guardline | Centralização de pendências em `registros/`. Tabelas "Pontos de detalhamento" em §9.1 a §9.9, §10.3 e §11.7 substituídas por ponteiros. Notas de diagrama da sequência S1 (e nota similar em S6) atualizadas para refletir decisão D-001 (orquestração interna Travelex) em lugar do rótulo "Ordem a confirmar com Travelex". Abertura do Capítulo 9 reescrita em linha com D-001. |
 
 ---
 
 ## 9. Sequências canônicas
 
-Cada subseção deste capítulo descreve um cenário end-to-end do sistema, com diagrama Mermaid, passos numerados, atores envolvidos e pontos de detalhamento ainda em aberto. Os diagramas são **conservadores**: onde a ordem interna de um subsistema Travelex não está explicitamente definida, o diagrama mostra um bloco consolidado com anotação `Ordem a confirmar com Travelex` e o ponto é listado como TBD.
+Cada subseção deste capítulo descreve um cenário end-to-end do sistema, com diagrama Mermaid, passos numerados e atores envolvidos. Os diagramas são conservadores: onde a ordem interna de um subsistema Travelex não está explicitamente definida, o diagrama mostra um bloco consolidado anotado como orquestração interna Travelex, em linha com a decisão D-001 registrada em [`registros/decisoes.md`](../registros/decisoes.md). Itens abertos remanescentes estão em [`registros/`](../registros/).
 
 Convenções dos diagramas:
 
@@ -88,7 +95,7 @@ sequenceDiagram
     GLWHK->>TVX: POST webhook<br/>{event: "onboarding.approved", execution_id, trace_id, data: {...}}
     TVX-->>GLWHK: 200 ack
 
-    Note over TVX,TVXSYS: Cadeia pós-aprovação<br/>(Ordem a confirmar com Travelex)
+    Note over TVX,TVXSYS: Cadeia pós-aprovação<br/>(orquestração interna Travelex, D-001)
     TVX->>TVXSYS: Registrar no SOCC
     TVX->>TVXSYS: Abrir conta Matera (se correntista)<br/>ou NAT (se ADM) ou TEDCIP (se não correntista)
     TVX->>TVXSYS: Liberar IB (PF ou PJ conforme aplicável)
@@ -118,13 +125,7 @@ sequenceDiagram
 
 #### Pontos de detalhamento em S1
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-SEQ-S1-OPEN-001 | Ordem exata da cadeia pós-aprovação Travelex (registro SOCC, abertura conta, liberação IB, notificação cliente) e se execução é sequencial ou parcialmente paralela. | Proposto | `IDD-CTX-OPEN-001`, DRNF Anexo H-01 |
-| IDD-SEQ-S1-OPEN-002 | Decisão sobre rota do BC Protege+: via Travelex JD ou direta Guardline. | Proposto | `IDD-CTX-OPEN-002` |
-| IDD-SEQ-S1-OPEN-003 | Decisão sobre rota da Receita Federal: direta Guardline ou via Travelex. | Proposto | `IDD-CTX-OPEN-003` |
-| IDD-SEQ-S1-OPEN-004 | Tratamento de ABA FATCA em cliente estrangeiro: quando (após registro SOCC, em paralelo, ou por evento separado). Para cliente PF Brasileiro (cenário S1 canônico) não se aplica. | Proposto | DRF Step 5 |
-| IDD-SEQ-S1-OPEN-005 | Se falha na cadeia pós-aprovação (por exemplo, Matera indisponível), tratamento: rollback completo, flag para análise manual, ou compensação incremental. Relacionado a padrão de erro, ver Capítulo 11. | Proposto | DRNF `DEP-FBK-007`, Capítulo 11 |
+`IDD-SEQ-S1-OPEN-001`, `IDD-SEQ-S1-OPEN-002` e `IDD-SEQ-S1-OPEN-003` foram fechados em 2026-04-17 pelas decisões D-001, D-002 e D-003 em [`registros/decisoes.md`](../registros/decisoes.md). `IDD-SEQ-S1-OPEN-004` e `IDD-SEQ-S1-OPEN-005` permanecem em [`registros/pendencias.md`](../registros/pendencias.md).
 
 ### 9.2 Sequência S2, onboarding B2C com decisão BLOCK automática
 
@@ -166,7 +167,7 @@ sequenceDiagram
 
     ONP-->>CLI: Exibe mensagem genérica<br/>(anti tipping-off)
 
-    Note over TVX,TVXSYS: Ação interna Travelex<br/>(Ordem a confirmar)
+    Note over TVX,TVXSYS: Ação interna Travelex<br/>(orquestração interna, D-001)
     TVX->>TVXSYS: Marca caso como "Não Autorizado"
     TVX->>CLI: Envia e-mail ou SMS com mensagem genérica
 ```
@@ -185,11 +186,7 @@ sequenceDiagram
 
 #### Pontos de detalhamento em S2
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-SEQ-S2-OPEN-001 | Critério exato para emissão de `onboarding.blocked` versus `onboarding.rejected`. Proposta conservadora: `onboarding.blocked` para hits bloqueantes absolutos (R6, sanções confirmadas, ABR proibida); `onboarding.rejected` para score acima do threshold. Decisão a homologar. | Proposto | DRNF `INT-WHK-004`, `IDD-EVT-OPEN-002` |
-| IDD-SEQ-S2-OPEN-002 | Período de carência para novo cadastro após BLOCK (DRF menciona carência configurável). | Proposto | DRNF Anexo H-17 (proposta relacionada) |
-| IDD-SEQ-S2-OPEN-003 | Conteúdo exato da mensagem genérica ao cliente em BLOCK automático, respeitando tipping-off. | Proposto | `IDD-CNL-OPEN-005` |
+`IDD-SEQ-S2-OPEN-001`, `IDD-SEQ-S2-OPEN-002` e `IDD-SEQ-S2-OPEN-003` estão em [`registros/pendencias.md`](../registros/pendencias.md).
 
 ### 9.3 Sequência S3, onboarding com decisão REVIEW e roteamento para mesa
 
@@ -256,11 +253,7 @@ sequenceDiagram
 
 #### Pontos de detalhamento em S3
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-SEQ-S3-OPEN-001 | Protocolo de decisão quando o caso está em múltiplas filas: todas precisam aprovar? uma rejeição basta para reprovação final? ordem de tratamento entre filas. Proposta: todas precisam aprovar para ALLOW final; qualquer rejeição resulta em reprovação; pendência prevalece sobre aprovação parcial. Decisão a homologar. | Em Revisão | DRF Step 6 |
-| IDD-SEQ-S3-OPEN-002 | Se a Travelex recebe notificação por webhook adicional em reclassificações intermediárias ou apenas na decisão final. Proposta: apenas decisão final; reclassificações intermediárias ficam em Dossiê e em logs. | Proposto | DRNF `AUD-LOG-003` |
-| IDD-SEQ-S3-OPEN-003 | Alertas proativos à Travelex quando caso em REVIEW excede SLA (4h VIP, 24h comum). Proposta: alerta via painel operacional (Anexo B), sem webhook dedicado. | Proposto | DRNF `REP-AUD-002`, Anexo G |
+`IDD-SEQ-S3-OPEN-001`, `IDD-SEQ-S3-OPEN-002` e `IDD-SEQ-S3-OPEN-003` estão em [`registros/pendencias.md`](../registros/pendencias.md).
 
 ### 9.4 Sequência S4, pendência criada, cliente responde, reanálise
 
@@ -324,11 +317,7 @@ sequenceDiagram
 
 #### Pontos de detalhamento em S4
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-SEQ-S4-OPEN-001 | Geração do `secure_link_url`: formato, token, expiração, canal de entrega, template visual da página de resposta. | Proposto | `IDD-EVT-OPEN-004` |
-| IDD-SEQ-S4-OPEN-002 | Prazos default por tipo de pendência (DOCUMENTO, INFORMAÇÃO, ESCLARECIMENTO). | Proposto | DRNF Anexo H-15 |
-| IDD-SEQ-S4-OPEN-003 | Arquivamento automático em não resposta: gera evento webhook dedicado ou só atualiza Dossiê internamente? Proposta: emitir `onboarding.pending` com status "expired" ou evento específico `onboarding.pending_expired`. A avaliar. | Proposto | `IDD-EVT-OPEN-002` |
+`IDD-SEQ-S4-OPEN-001`, `IDD-SEQ-S4-OPEN-002` e `IDD-SEQ-S4-OPEN-003` estão em [`registros/pendencias.md`](../registros/pendencias.md).
 
 ### 9.5 Sequência S5, Re-KYC preventivo com alerta escalonado
 
@@ -385,11 +374,7 @@ sequenceDiagram
 
 #### Pontos de detalhamento em S5
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-SEQ-S5-OPEN-001 | Semântica exata do `actionType: UPDATE` no endpoint `POST /api/v1/onboarding/sessions`, ou endpoint dedicado de atualização. | Proposto | DRF Step 8, `EP-GL-002` |
-| IDD-SEQ-S5-OPEN-002 | Política de escalonamento do canal cliente por nível de alerta. | Proposto | `IDD-CNL-OPEN-004` |
-| IDD-SEQ-S5-OPEN-003 | Comunicação ao parceiro ou comercial quando o cliente não inicia atualização. Webhook dedicado ou apenas painel. | Proposto | DRF Step 8 |
+`IDD-SEQ-S5-OPEN-001`, `IDD-SEQ-S5-OPEN-002` e `IDD-SEQ-S5-OPEN-003` estão em [`registros/pendencias.md`](../registros/pendencias.md).
 
 ### 9.6 Sequência S6, Re-KYC vencido com bloqueio pela Diretoria
 
@@ -444,12 +429,7 @@ sequenceDiagram
 
 #### Pontos de detalhamento em S6
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-SEQ-S6-OPEN-001 | Endpoint Guardline exato para registrar solicitação de bloqueio após aprovação da Diretoria. Não consta do inventário atual. | Proposto | DRF Step 8, `EP-GL-*` a criar |
-| IDD-SEQ-S6-OPEN-002 | SLA de aprovação da Diretoria Travelex. | Proposto | DRNF `DEP-OPR-002` |
-| IDD-SEQ-S6-OPEN-003 | Mecânica de desbloqueio automático pós-aprovação de Re-KYC: Guardline emite `onboarding.rekyc_approved` e Travelex reverte bloqueio, ou há evento dedicado `onboarding.unsuspended`. A padronizar. | Proposto | DRNF `INT-WHK-004` |
-| IDD-SEQ-S6-OPEN-004 | Política se cliente ficar em estado bloqueado por período prolongado (por exemplo, mais de 6 meses sem atualização): migra para encerramento compulsório ou permanece bloqueado. | Proposto | DRF + Encerramento |
+`IDD-SEQ-S6-OPEN-001` a `IDD-SEQ-S6-OPEN-004` estão em [`registros/pendencias.md`](../registros/pendencias.md).
 
 ### 9.7 Sequência S7, encerramento voluntário
 
@@ -510,11 +490,7 @@ sequenceDiagram
 
 #### Pontos de detalhamento em S7
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-SEQ-S7-OPEN-001 | Endpoint Guardline para abrir caso de encerramento voluntário. Não consta do inventário atual. | Proposto | DRF Encerramento |
-| IDD-SEQ-S7-OPEN-002 | Propagação interna Travelex: ordem entre Matera, SOCC, Change; tratamento de falha em algum deles. | Proposto | `IDD-CTX-OPEN-001`, OPERTVX-1768 |
-| IDD-SEQ-S7-OPEN-003 | Política em caso de pendência identificada por N1 (saldo em aberto, contrato vigente): suspensão temporária do processo, retomada automática ou manual. | Proposto | DRF Encerramento |
+`IDD-SEQ-S7-OPEN-001`, `IDD-SEQ-S7-OPEN-002` e `IDD-SEQ-S7-OPEN-003` estão em [`registros/pendencias.md`](../registros/pendencias.md).
 
 ### 9.8 Sequência S8, encerramento compulsório
 
@@ -567,11 +543,7 @@ sequenceDiagram
 
 #### Pontos de detalhamento em S8
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-SEQ-S8-OPEN-001 | Gatilhos automáticos do motor: quais condições detectadas em reprocessamento disparam abertura de caso compulsório sem intervenção humana inicial. | Proposto | DRNF `DSP-REF-002` |
-| IDD-SEQ-S8-OPEN-002 | Evento dedicado `onboarding.compulsory_closure_opened` ou reutilização de `onboarding.suspended` em estados intermediários. | Proposto | `IDD-EVT-OPEN-002` |
-| IDD-SEQ-S8-OPEN-003 | Redação da mensagem genérica ao cliente em encerramento compulsório. | Proposto | `IDD-CNL-OPEN-005` |
+`IDD-SEQ-S8-OPEN-001`, `IDD-SEQ-S8-OPEN-002` e `IDD-SEQ-S8-OPEN-003` estão em [`registros/pendencias.md`](../registros/pendencias.md).
 
 ### 9.9 Sequência S9, encerramento por desinteresse comercial
 
@@ -617,11 +589,7 @@ sequenceDiagram
 
 #### Pontos de detalhamento em S9
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-SEQ-S9-OPEN-001 | Critério exato de inatividade (quantos meses sem operação qualifica desinteresse comercial). Proposta: 12 meses. | Proposto | DRNF Anexo H-08 |
-| IDD-SEQ-S9-OPEN-002 | Endpoint Guardline ou fluxo de UI na CMP para iniciar solicitação de desinteresse. | Em Revisão | DRF Encerramento |
-| IDD-SEQ-S9-OPEN-003 | Conteúdo da mensagem ao cliente: informa inatividade como motivo, orienta como reativar (novo onboarding). | Proposto | `IDD-CNL-OPEN-005` |
+`IDD-SEQ-S9-OPEN-001`, `IDD-SEQ-S9-OPEN-002` e `IDD-SEQ-S9-OPEN-003` estão em [`registros/pendencias.md`](../registros/pendencias.md).
 
 ---
 
@@ -662,10 +630,7 @@ A plataforma é híbrida: orquestração dentro de cada domínio (Guardline ou T
 
 ### 10.3 Pontos de detalhamento em orquestração
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-ORC-OPEN-001 | Formalização de `IDD-ORC-002`: confirmação de que Travelex orquestra internamente a cadeia pós-aprovação (versus modelo em que Guardline chama cada endpoint Travelex em sucessão). | Proposto | `IDD-CTX-OPEN-001`, DRNF Anexo H-01 |
-| IDD-ORC-OPEN-002 | Evento adicional dedicado `onboarding.closure_initiated` para abertura de caso de encerramento pelo motor. | Proposto | `IDD-SEQ-S8-OPEN-002` |
+`IDD-ORC-OPEN-001` foi fechado em 2026-04-17 pela decisão D-001 em [`registros/decisoes.md`](../registros/decisoes.md). `IDD-ORC-OPEN-002` permanece em [`registros/pendencias.md`](../registros/pendencias.md).
 
 ---
 
@@ -775,8 +740,4 @@ Requisitos correspondentes: `INT-WHK-005` a `INT-WHK-012`.
 
 ### 11.7 Pontos de detalhamento em erros
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-ERR-OPEN-001 | Parâmetros numéricos (N de falhas, tamanho de janela, backoff inicial, jitter, timeout de half-open) por endpoint. Formalizar em adendo. | Em Revisão | DRNF `DEP-FBK-001`, `DSP-BUR-001`, Anexo J-09 |
-| IDD-ERR-OPEN-002 | Política de compensação em falha de cadeia pós-aprovação Travelex: se abertura Matera falha após registro SOCC, rollback do SOCC? flag? análise manual? Proposta: flag operacional com análise manual, sem rollback automático (evita estados inconsistentes ambíguos). Decisão conjunta. | Proposto | `IDD-SEQ-S1-OPEN-005` |
-| IDD-ERR-OPEN-003 | Reprocessamento de DLQ: interface exata (UI, endpoint, CLI), papel autorizado, SLA de reenvio. | Em Revisão | DRNF `INT-WHK-009` |
+`IDD-ERR-OPEN-001`, `IDD-ERR-OPEN-002` e `IDD-ERR-OPEN-003` estão em [`registros/pendencias.md`](../registros/pendencias.md).

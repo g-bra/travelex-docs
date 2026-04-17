@@ -7,10 +7,17 @@
 
 | Campo | Valor |
 |---|---|
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 2026-04-17 |
 | Status | Em elaboração |
 | Autoria | Guardline |
+
+## Histórico de alterações
+
+| Versão | Data | Autor | Alterações |
+|---|---|---|---|
+| 0.1 | 2026-04-17 | Guardline | Versão inicial. |
+| 0.2 | 2026-04-17 | Guardline | Centralização de pendências e aprofundamentos em `registros/`. Tabelas "Pontos de detalhamento" em §4.3, §5.4, §6.3, §7.3 e §8.3 substituídas por ponteiros. Atualização da tabela §5.1 (EP-TVX-020 Raiz CNPJ após decisão D-004) e §8.1 (BUR-001 BC Protege+ após D-002, BUR-002 Receita Federal após D-003). |
 
 ---
 
@@ -52,10 +59,7 @@ Idempotência, paginação, códigos HTTP, envelope de erro e tratamento de `Ret
 
 ### 4.3 Pontos de detalhamento
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-EPT-GL-OPEN-001 | Payload completo de `POST /api/v1/lgpd/requests`: tipos de solicitação suportados, campos obrigatórios, formato de entrega do resultado (polling, callback, link seguro). | Em Revisão | DRNF `LGP-DIR-001..008`, Anexo H-19 |
-| IDD-EPT-GL-OPEN-002 | Endpoints administrativos adicionais (gestão de chaves, rotação, provisionamento de usuários da CMP). Fora do escopo integrativo Travelex. Podem ser documentados em anexo operacional. | Fora de escopo IDD | Documento operacional separado |
+Itens em aberto originados neste capítulo estão em [`registros/aprofundamentos.md`](../registros/aprofundamentos.md) (`IDD-EPT-GL-OPEN-001` e `IDD-EPT-GL-OPEN-002`).
 
 ---
 
@@ -86,7 +90,7 @@ Endpoints da API Travelex consumidos pela Guardline. O inventário reflete o que
 | EP-TVX-017 | Validação de parceiros e comerciais | Consulta de dados do parceiro e lista de comerciais vinculados | GET | OPERTVX-1761 | DRF Comercial Step 1 | Proposto; SLA P95 inferior a 2 segundos declarado no ticket |
 | EP-TVX-018 | CEP e validação de endereço | Consulta de CEP com retorno de logradouro, bairro, município, UF e classificação interna de risco | GET | OPERTVX-1763 | DRF Step 3 | Proposto; escolha entre ViaCEP e Correios pendente |
 | EP-TVX-019 | Armazenamento de documentos | Upload de documento com OCR e retorno de ID ou URL segura | POST multipart | OPERTVX-1764 | DRF Step 3 | Proposto |
-| EP-TVX-020 | Raiz CNPJ | Verificação filial versus matriz pelos primeiros 8 dígitos do CNPJ | a definir | sem story Jira | DRF Step 2, Anexo H-13 | Proposto, Bloqueado |
+| EP-TVX-020 | Raiz CNPJ | Verificação filial versus matriz pelos primeiros 8 dígitos do CNPJ, por consulta ao SOCC | Endpoint Travelex a formalizar, responsabilidade decidida em `registros/decisoes.md` D-004 | sem story Jira (criação pendente) | DRF Step 2, `registros/pendencias.md` H-13 | Proposto |
 | EP-TVX-021 | Receita Federal | Consulta de status CPF ou CNPJ (identificação de Regular, Suspenso, Falecido, Cancelado, Inapto, Baixado) | a definir; pode ser mediada | mencionado em OPERTVX-1762 | DRF Step 2 | Proposto; rota exata em discussão |
 | EP-TVX-022 | Canais cliente (e-mail, SMS, WhatsApp) | Disparo de comunicação ao cliente final | não aplicável como endpoint consumido pela Guardline; é ação interna Travelex disparada por webhook | sem ticket | DRF + DRNF `DEP-OPR-005` | Proposto (gatilho por webhook, conteúdo Travelex) |
 
@@ -114,15 +118,7 @@ Toda chamada à API Travelex pela Guardline observa as obrigações do DRNF Seç
 
 ### 5.4 Pontos de detalhamento
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-EPT-TVX-OPEN-001 | Contratos completos (URL, payload, tipos, códigos) para os 9 endpoints em parcial. | Proposto | DRNF Anexo H-01, H-06, H-07, H-09, Anexo J-07, J-08 |
-| IDD-EPT-TVX-OPEN-002 | Resolução dos 3 itens em Proposto, Bloqueado: preenchimento de OPERTVX-1771, criação ou localização de OPERTVX-1772, criação de story para Raiz CNPJ. | Proposto, Bloqueado | DRNF Anexo H-10, H-11, H-13 |
-| IDD-EPT-TVX-OPEN-003 | Natureza do procedimento NAT (endpoint síncrono, procedimento operacional assíncrono, combinação). | Proposto | DRNF Anexo H-07 |
-| IDD-EPT-TVX-OPEN-004 | Rota do BC Protege+: consumo direto Guardline via JD ou intermediação Travelex. | Proposto | DRNF Anexo I-02, `IDD-CTX-OPEN-002` |
-| IDD-EPT-TVX-OPEN-005 | Rota da Receita Federal: direta Guardline ou via Travelex. | Proposto | DRNF Anexo H-04, `IDD-CTX-OPEN-003` |
-| IDD-EPT-TVX-OPEN-006 | Estratégia para Matera em caso de falha em aprovação final: rollback, compensação ou flag com análise manual. Detalhado no Arquivo 3, Capítulo 11. | Em Revisão | DRNF `DEP-FBK-007` |
-| IDD-EPT-TVX-OPEN-007 | Política de disparo dos canais cliente (quais eventos disparam e-mail versus SMS versus WhatsApp). | Proposto | `IDD-CNL-OPEN-004` |
+Itens em aberto originados neste capítulo estão em [`registros/pendencias.md`](../registros/pendencias.md). Itens `IDD-EPT-TVX-OPEN-004` (rota do BC Protege+) e `IDD-EPT-TVX-OPEN-005` (rota da Receita Federal) foram fechados em 2026-04-17; ver `registros/decisoes.md` D-002 e D-003 respectivamente.
 
 ---
 
@@ -162,13 +158,7 @@ Todos os webhooks observam, sem exceção:
 
 ### 6.3 Pontos de detalhamento
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-EVT-OPEN-001 | Campos específicos dentro de `data` para cada evento (esquemas exatos) serão formalizados em OpenAPI. As colunas "Campos típicos em `data`" desta seção são estimativas conservadoras. | Em Revisão | A formalizar em OpenAPI |
-| IDD-EVT-OPEN-002 | Existência de eventos adicionais potencialmente necessários (por exemplo, `onboarding.risk_level_changed` sem passar por Re-KYC completo, `onboarding.dossier_regenerated`) a ser avaliada. | Proposto | Decisão conjunta Guardline e Travelex |
-| IDD-EVT-OPEN-003 | Semântica do evento `onboarding.completed` em relação a `onboarding.approved` e `onboarding.rejected`. Um caso tipicamente gera `completed` seguido por um dos outros; a Travelex trata ambos de forma distinta. A reafirmação dessa ordem aparece no Arquivo 3 (S1 e S2). | Em Revisão | `INT-IFR-003`, `INT-WHK-004` |
-| IDD-EVT-OPEN-004 | Conteúdo do `secure_link_url` em `onboarding.pending` para B2C: URL, validade, token embutido, canal de entrega. A geração desse link é responsabilidade da Guardline; a entrega ao cliente é da Travelex. | Proposto | DRNF Anexo H-25 |
-| IDD-EVT-OPEN-005 | Política de emissão em cenário de encerramento: qual evento (`onboarding.suspended` com motivo distinto, ou evento dedicado por motivo de encerramento). Definir em OpenAPI. | Proposto | DRF Encerramento |
+Itens em aberto originados neste capítulo estão em [`registros/`](../registros/): `IDD-EVT-OPEN-001` e `IDD-EVT-OPEN-003` em `aprofundamentos.md`; `IDD-EVT-OPEN-002`, `IDD-EVT-OPEN-004` e `IDD-EVT-OPEN-005` em `pendencias.md`.
 
 ---
 
@@ -197,10 +187,7 @@ Seis eventos canônicos são emitidos pelo iframe do ONP ao container da Travele
 
 ### 7.3 Pontos de detalhamento
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-EVT-PM-OPEN-001 | Evento adicional opcional `language-changed` quando o cliente alterna idioma no iframe, para que o container possa sincronizar elementos próprios da Travelex. Não obrigatório. | Proposto | DRF B2C, `CLI-INT-003` |
-| IDD-EVT-PM-OPEN-002 | Política em relação a eventos duplicados (por exemplo, `ready` reenviado após resumption) e como o container deve tratar idempotência visual. | Em Revisão | Convenção recomendada no guia de integração futuro |
+Itens em aberto originados neste capítulo estão em [`registros/aprofundamentos.md`](../registros/aprofundamentos.md) (`IDD-EVT-PM-OPEN-001` e `IDD-EVT-PM-OPEN-002`).
 
 ---
 
@@ -212,8 +199,8 @@ Bureaux externos são consumidos pela Guardline durante o pipeline de decisão. 
 
 | # | Bureau | Finalidade principal | Rota declarada no DRF | Step de uso | Maturidade |
 |---|---|---|---|---|---|
-| BUR-001 | BC Protege+ (SRC Banco Central) | Consulta de restrição de abertura de conta | Via Travelex JD (SOAP) | Step 2 (bloqueante) | Proposto; rota em discussão (`IDD-EPT-TVX-OPEN-004`) |
-| BUR-002 | Receita Federal | Status de CPF e CNPJ | A definir (direta ou via Travelex) | Step 2 | Proposto (`IDD-EPT-TVX-OPEN-005`) |
+| BUR-001 | BC Protege+ (SRC Banco Central) | Consulta de restrição de abertura de conta | Via Travelex JD (SOAP), rota decidida em `registros/decisoes.md` D-002 | Step 2 (bloqueante) | Em Revisão |
+| BUR-002 | Receita Federal | Status de CPF e CNPJ | Direta pela Guardline, rota decidida em `registros/decisoes.md` D-003 | Step 2 | Em Revisão |
 | BUR-003 | BigData Corp | PEP, mídias negativas, sanções, processos, Google Mídias | Direta pela Guardline | Step 4 stages 2 e 3 | Em Revisão |
 | BUR-004 | PH3A | PEP, compliance, sanções (fallback mútuo com BigData) | Direta pela Guardline | Step 4 stages 2 e 3 | Em Revisão |
 | BUR-005 | DataRuder | Resolução 6 (R6) e restrições financeiras graves | Direta pela Guardline | Step 4 stage 1 (blocking) | Em Revisão |
@@ -235,9 +222,4 @@ A política específica (valores numéricos por bureau) é formalizada em adendo
 
 ### 8.3 Pontos de detalhamento
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-BUR-OPEN-001 | Rotas exatas de BC Protege+ e Receita Federal (direta ou via Travelex). | Proposto | `IDD-CTX-OPEN-002`, `IDD-CTX-OPEN-003` |
-| IDD-BUR-OPEN-002 | Valores numéricos de timeout, retries e backoff por bureau. | Em Revisão | DRNF `DEP-FBK-001`, Anexo J-09 |
-| IDD-BUR-OPEN-003 | Ativação e critérios de workflow permissivo por GoodGuys SOCC. | Proposto | DRNF Anexo H-12, `IDD-EPT-TVX-OPEN-001` |
-| IDD-BUR-OPEN-004 | Cadência e regime de reprocessamento após atualização de listas restritivas. | Proposto | DRNF Anexo H-14, `DSP-REF-001..005` |
+Itens em aberto originados neste capítulo estão em [`registros/pendencias.md`](../registros/pendencias.md). `IDD-BUR-OPEN-001` foi fechado em 2026-04-17 pelas decisões D-002 (BC Protege+) e D-003 (Receita Federal) em `registros/decisoes.md`.

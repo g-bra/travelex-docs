@@ -7,7 +7,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versão | 0.1 (rascunho inicial) |
+| Versão | 0.4 |
 | Data | 2026-04-17 |
 | Status | Em elaboração |
 | Autoria | Guardline |
@@ -18,6 +18,9 @@
 | Versão | Data | Autor | Alterações |
 |---|---|---|---|
 | 0.1 | 2026-04-17 | Guardline | Versão inicial. Capítulos 1 e 2. |
+| 0.2 | 2026-04-17 | Guardline | Revisão do diagrama C4 nível 1 em §2.1: seta Guardline → Travelex unidirecional; novo box Portal Parceiro separado, consumindo API Guardline; remoção do box Representante legal; rótulo do cliente simplificado para PF/PJ; arco do cliente atualizado para acesso via site Travelex; canais de comunicação da Travelex passam a atingir três destinos (Cliente, Fernanda, Portal Parceiro). Notas de leitura revisadas. |
+| 0.3 | 2026-04-17 | Guardline | Revisão da tabela §2.3.1 de atores humanos: linha de Cliente final PJ atualizada de 11 para 12 segmentos (PJ Comum e 11 específicos), conforme Resumo Executivo do DRF (15 jornadas totais, 4 tipos); linha de Representante legal do menor preservada e marcada como incerta quanto ao escopo operacional de MVP; inclusão da linha Analista N2 Cadastro como incerto por ausência no DRF, com referências cruzadas a DRNF Anexo H e Anexo I. |
+| 0.4 | 2026-04-17 | Guardline | Centralização de pendências, contradições, incertezas e aprofundamentos em `registros/` na raiz do repositório. Tabelas "Pontos de detalhamento" em §2.5 e §3.9 substituídas por ponteiros. Notas de leitura de §2.1 e §2.2 atualizadas para refletir as decisões D-001 (orquestração Travelex), D-002 (BC Protege+ via intermediação Travelex) e D-003 (Receita Federal direta pela Guardline). |
 
 ---
 
@@ -136,10 +139,11 @@ O diagrama abaixo apresenta os sistemas externos à plataforma Guardline e os at
 
 ```mermaid
 flowchart LR
-    Cliente[Cliente final<br/>PF Brasileiro, PF Estrangeiro, PF Menor, PJ]
+    Cliente[Cliente final PF/PJ]
     Fernanda[Fernanda<br/>Comercial Travelex]
     Parceiro[Parceiro<br/>Cambista credenciado]
-    Representante[Representante legal<br/>aplicável a PF Menor]
+
+    PortalParceiro[Portal Parceiro<br/>sistema para acompanhamento<br/>de casos pelo parceiro]
 
     subgraph GL[Plataforma Guardline]
         GLBlock[Guardline<br/>Onboarding, decisão, mesa]
@@ -166,13 +170,16 @@ flowchart LR
         WPP[WhatsApp]
     end
 
-    Cliente -->|Acessa iframe ONP ou link whitelabel| GLBlock
-    Representante -->|Acessa link do representante| GLBlock
+    Cliente -->|Acessa iframe ONP via site Travelex| GLBlock
     Fernanda -->|Opera CMP direto| GLBlock
-    Parceiro -->|Opera Portal Travelex| TVXBlock
+    Parceiro -->|Opera| PortalParceiro
+    PortalParceiro -->|Consome API Guardline| GLBlock
 
-    GLBlock <-->|API REST + webhooks| TVXBlock
-    TVXBlock -->|E-mail, SMS, WhatsApp| CMN --> Cliente
+    GLBlock -->|API REST + webhooks| TVXBlock
+    TVXBlock -->|E-mail, SMS, WhatsApp| CMN
+    CMN --> Cliente
+    CMN --> Fernanda
+    CMN --> PortalParceiro
 
     GLBlock --> BC
     GLBlock --> RF
@@ -189,7 +196,10 @@ flowchart LR
 Notas de leitura:
 
 - As flechas com linha sólida representam interações previstas e com contrato estável estrutural.
-- As flechas com linha tracejada representam interações cuja rota exata (direta Guardline ↔ bureau ou intermediada pela Travelex) ainda não está formalizada. O caso do BC Protege+ é apontado no Anexo I (entrada I-02 sobre tratamento de bloqueante ou REVIEW) e em H-09 (contratos RF-API pendentes).
+- A seta `Guardline → Travelex` é unidirecional por convenção de iniciativa: a Guardline chama a API Travelex e emite webhooks; a Travelex apenas recebe e responde, sem iniciar tráfego próprio em direção à Guardline.
+- O `Portal Parceiro` é sistema dedicado ao parceiro correspondente cambial, mantido como box separado. Consome a API Guardline para listagem de casos, acompanhamento de fluxos em andamento e operações de gestão pelo parceiro.
+- Os canais de comunicação operados pela Travelex (e-mail, SMS, WhatsApp) atingem os três canais de entrada: cliente final PF/PJ, Fernanda no papel de comercial e Portal Parceiro, garantindo notificação ao ator apropriado conforme o caso.
+- A linha tracejada para BC Protege+ indica intermediação via Travelex, conforme decisão `D-002` em [`registros/decisoes.md`](../registros/decisoes.md). A consulta à Receita Federal, decisão `D-003`, é feita diretamente pela Guardline.
 - Bureaux agrupados em "Listas de sanções internacionais" cobrem CSNU, OFAC, HMT, OFSI, UN, UE, conforme DRF Step 4 e Seção 8.6 do DRNF.
 
 ### 2.2 Diagrama de containers (C4 nível 2)
@@ -247,7 +257,7 @@ flowchart TB
 Notas de leitura:
 
 - O "Backend Travelex" na ilustração é o ponto lógico único por onde a Travelex interage com a API Guardline. Internamente pode corresponder a mais de um componente, mas a fronteira visível para o IDD é unitária.
-- A relação entre `TVXWHK` (receptores de webhook) e os sistemas Travelex (SOCC, Matera, Change, IB, NAT) é **ilustrativa do fluxo típico pós-aprovação**. A ordem exata dessa cadeia e a atribuição de orquestração (Guardline faz chamadas diretas ou Travelex recebe webhook e executa internamente) **está em parcial** e detalhada nos Capítulos 9 e 10 do Arquivo 3. Ver ponto aberto em `IDD-CTX-OPEN-001`.
+- A relação entre `TVXWHK` (receptores de webhook) e os sistemas Travelex (SOCC, Matera, Change, IB, NAT) segue o fluxo pós-aprovação sob orquestração interna da Travelex, conforme decisão `D-001` em [`registros/decisoes.md`](../registros/decisoes.md). A Guardline emite o webhook e a Travelex coordena internamente a cadeia, sem chamadas sequenciais emitidas pela Guardline. A ordem específica dentro da Travelex (por exemplo, registro SOCC antes da abertura Matera) é decisão interna da contraparte.
 - Flechas tracejadas indicam fluxos ainda por contratualizar (os casos citados no Anexo H do DRNF).
 
 ### 2.3 Atores
@@ -259,12 +269,13 @@ Notas de leitura:
 | Cliente final PF Brasileiro | Titular do onboarding no canal B2C | iframe ONP via site Travelex ou link whitelabel | Jornada B2C |
 | Cliente final PF Estrangeiro | Titular do onboarding no canal B2C com fluxo FATCA/CRS | iframe ONP | Jornada B2C |
 | Cliente final PF Menor (14-17) | Titular do onboarding com representante obrigatório | iframe ONP com biometria dupla | Jornada B2C |
-| Representante legal do menor | Coautor do fluxo kyc_minor | Link próprio enviado por SMS ou WhatsApp pela Travelex | DRF Step 3 |
-| Cliente final PJ (11 segmentos) | Titular do onboarding nos três canais | Depende do canal | Jornadas Comercial e Parceiro |
+| Representante legal do menor | Coautor do fluxo kyc_minor. Escopo operacional de MVP em incerteza; ver DRNF Anexo J. | Link próprio enviado por SMS ou WhatsApp pela Travelex | DRF Step 3 |
+| Cliente final PJ (12 segmentos: PJ Comum e 11 específicos) | Titular do onboarding nos três canais. A semântica exata de "PJ Comum" em relação aos 11 segmentos específicos (CNR-Comum, Fundo de Investimento, CNR-IF, Correspondente, Corretora de Câmbio, Trading, Agência de Turismo, Remessadora, Facilitadora, Fundos Ativos Virtuais, Bets) pende de confirmação; ver DRNF Anexo H. | Depende do canal | Jornadas Comercial e Parceiro |
 | Fernanda (comercial Travelex) | Abre e acompanha casos de 47 parceiros via CMP direto | CMP web | Jornada Comercial |
 | Parceiro credenciado | Abre casos via Portal Travelex, recebe webhooks do back Travelex | Portal Travelex + link whitelabel ao cliente final | Jornada Parceiro |
 | Analista N1 Cadastro | Trata casos em fila de mesa da CMP | CMP web | DRF Step 6 |
-| Gerente de Cadastro | Four-eyes com analista N1 | CMP web | DRF Step 6 |
+| Gerente de Cadastro | Four-eyes com analista N1 Cadastro | CMP web | DRF Step 6 |
+| Analista N2 Cadastro | Incerto, a confirmar com Travelex. Potencial análise aprofundada em fila Cadastro, em simetria à dupla N1/N2 existente em PLD. O DRF, ao longo de todas as referências a mesa e reclassificação, menciona apenas N1 Cadastro; não há registro de N2 Cadastro. Pode tratar-se de gap de escopo do DRF a confirmar. Ver DRNF Anexo H (pendência) e Anexo I (contradição ou ausência). | CMP web (presumido) | Não referenciado no DRF |
 | Analista N1 PLD | Triagem inicial em fila PLD | CMP web | DRF Step 6 |
 | Analista N2 PLD | Análise aprofundada em fila PLD | CMP web | DRF Step 6 |
 | Supervisor PLD | Four-eyes com N2 PLD, enforced em BD (`SEG-RBAC-005`) | CMP web | DRF Step 6 |
@@ -300,13 +311,9 @@ Todo trânsito entre zonas DEVE respeitar as regras de autenticação e criptogr
 
 ### 2.5 Pontos de detalhamento neste capítulo
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-CTX-OPEN-001 | Atribuição exata de orquestração na cadeia pós-aprovação da Travelex: se a Guardline emite webhook e a Travelex orquestra internamente (SOCC, Matera, IB, NAT ou TEDCIP, canal cliente), ou se a Guardline chama cada endpoint Travelex em ordem. Cenário preferido e seu racional estão no Arquivo 3, Capítulo 10. | Proposto | DRNF Anexo H-01, H-07, H-09 |
-| IDD-CTX-OPEN-002 | Rota do BC Protege+: consumo pela Guardline direto via JD/SOAP ou via intermediação Travelex. A macro Parceiro do DRF sugere intermediação; o DRF Step 2 do Comercial menciona "via Travelex/JD". Decisão conjunta necessária. | Proposto | DRNF Anexo I-02, Anexo H-09 |
-| IDD-CTX-OPEN-003 | Rota da consulta à Receita Federal: direta pela Guardline ou via Travelex. DRF não explicita. | Proposto | DRNF Anexo H-04 |
-| IDD-CTX-OPEN-004 | Representação da integração "Raiz CNPJ" (verificação matriz versus filial): sem story criada em Jira. Rota não definida. | Proposto, Bloqueado | DRNF Anexo H-13, Anexo I (item derivado) |
-| IDD-CTX-OPEN-005 | Existência de um gateway unificado na Travelex (um endpoint único que recebe todos os webhooks) versus múltiplos endpoints segmentados por tipo de evento. | Proposto | DRNF Anexo H-25 (canais), decisão de arquitetura Travelex |
+Itens em aberto originados neste capítulo estão consolidados em [`registros/`](../registros/), segmentados por tipo (pendências, contradições, incertezas, aprofundamentos). IDs `IDD-CTX-OPEN-*` permanecem endereçáveis.
+
+Decisões tomadas que fecham itens originalmente listados aqui estão em [`registros/decisoes.md`](../registros/decisoes.md). Em 2026-04-17 foram fechados quatro itens (`IDD-CTX-OPEN-001` a `IDD-CTX-OPEN-004`), refletidos nas demais subseções deste capítulo. O item `IDD-CTX-OPEN-005` (gateway único versus múltiplos endpoints de webhook) permanece em `registros/incertezas.md`.
 
 ---
 
@@ -430,10 +437,4 @@ O IDD referencia esses canais quando uma sequência envolve alerta operacional (
 
 ### 3.9 Pontos de detalhamento neste capítulo
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-CNL-OPEN-001 | Camada adicional de autenticação na API Travelex além de mTLS (API Key, bearer, ou assinatura complementar). Formalizar em adendo. | Proposto | DRNF `DEP-API-006`, Anexo H-09, Anexo J-08 |
-| IDD-CNL-OPEN-002 | Gateway único versus múltiplos endpoints de webhook na Travelex. A Travelex expõe uma URL que recebe todos os eventos ou uma URL por tipo de evento. | Proposto | DRNF `DEP-WHK-001`, Anexo H-25 |
-| IDD-CNL-OPEN-003 | Mecanismo do endpoint de ack dos webhooks, se é síncrono com processamento mínimo ou puramente registro de recebimento. O DRNF define SLA de 30 segundos; a Travelex confirma escolha. | Em Revisão | DRNF `INT-WHK-010`, `DEP-WHK-003` |
-| IDD-CNL-OPEN-004 | Política de disparo de canais cliente em cada evento: qual evento dispara e-mail, qual dispara SMS, qual dispara WhatsApp, com qual template no idioma selecionado. Decisão Travelex. | Proposto | DRNF `DEP-OPR-005`, Anexo H-17 |
-| IDD-CNL-OPEN-005 | Conteúdo das mensagens genéricas em cenários anti tipping-off (BLOCK, bloqueio por KYC vencido, encerramento compulsório). Redação Travelex. | Proposto | DRF + DRNF Anexo H-17 |
+Itens em aberto originados neste capítulo estão consolidados em [`registros/`](../registros/). Os itens `IDD-CNL-OPEN-001` a `IDD-CNL-OPEN-005` figuram em `registros/pendencias.md`; `IDD-CNL-OPEN-002` é referência cruzada ao item `IDD-CTX-OPEN-005` em `registros/incertezas.md`.

@@ -7,10 +7,17 @@
 
 | Campo | Valor |
 |---|---|
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 2026-04-17 |
 | Status | Em elaboração |
 | Autoria | Guardline |
+
+## Histórico de alterações
+
+| Versão | Data | Autor | Alterações |
+|---|---|---|---|
+| 0.1 | 2026-04-17 | Guardline | Versão inicial. |
+| 0.2 | 2026-04-17 | Guardline | Centralização de pendências em `registros/`. Tabelas "Pontos de detalhamento" em §12.4 e §13.6 substituídas por ponteiros. §14 (lista mestre consolidada, subseções 14.1, 14.2, 14.3) foi reduzida a ponteiro à pasta `registros/`, onde o conteúdo vive de forma viva e segmentada. Decisão D-001 em `registros/decisoes.md` fecha `IDD-PRI-OPEN-001` (ordenação Matera/SOCC/IB é decisão interna Travelex). |
 
 ---
 
@@ -178,10 +185,7 @@ Os itens abaixo não entraram nas seis fases por falta de definição. Entram na
 
 ### 12.4 Pontos de detalhamento em priorização
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-PRI-OPEN-001 | Ordenação exata entre Matera abertura, SOCC registro e IB liberação na cadeia pós-aprovação. Afeta implementação da Travelex mais do que da Guardline, mas precisa estar acordada. | Proposto | `IDD-CTX-OPEN-001`, `IDD-ORC-OPEN-001` |
-| IDD-PRI-OPEN-002 | Critério de go-live: quais fases DEVEM estar completas para primeiro cliente em produção. Proposta conservadora: Fases 1, 2, 3 completas; Fase 4 suficiente para um perfil (PF ou PJ) em pelo menos um tipo de conta; Fases 5 e 6 podem seguir posteriormente com clientes existentes não afetados. | Proposto | Decisão conjunta |
+`IDD-PRI-OPEN-001` foi fechado em 2026-04-17 pela decisão D-001 em [`registros/decisoes.md`](../registros/decisoes.md) (ordenação é decisão interna Travelex). `IDD-PRI-OPEN-002` permanece em [`registros/pendencias.md`](../registros/pendencias.md).
 
 ---
 
@@ -276,114 +280,13 @@ Cada versão é imutável após geração (`AUD-DOS-002`). A cadeia de versões 
 
 ### 13.6 Pontos de detalhamento em dados
 
-| ID | Descrição | Natureza | Referência |
-|---|---|---|---|
-| IDD-DAT-OPEN-001 | Esquema detalhado dos campos `data` de cada evento de webhook. Formalização em OpenAPI. | Em Revisão | `IDD-EVT-OPEN-001` |
-| IDD-DAT-OPEN-002 | Regras de mascaramento por tipo de campo em logs e relatórios. | Proposto | DRNF Anexo K, Anexo H-27, J-05 |
-| IDD-DAT-OPEN-003 | Política de exportação de Dossiê para a Travelex: sob demanda, em lote, em eventos específicos. | Proposto | DRNF `LGP-DOS-002`, `LGP-DOS-003` |
-| IDD-DAT-OPEN-004 | Estrutura JSON estruturada que acompanha o Dossiê PDF, com os mesmos dados em formato consumível. | Proposto | DRNF `LGP-DOS-002` |
+`IDD-DAT-OPEN-001` (esquemas OpenAPI) em [`registros/aprofundamentos.md`](../registros/aprofundamentos.md); `IDD-DAT-OPEN-002`, `IDD-DAT-OPEN-003` e `IDD-DAT-OPEN-004` em [`registros/pendencias.md`](../registros/pendencias.md).
 
 ---
 
 ## 14. Lista mestre consolidada de pontos de detalhamento
 
-Este capítulo consolida, em único lugar, todos os pontos de detalhamento levantados ao longo dos quatro arquivos do IDD. Serve de checklist de trabalho conjunto entre Guardline e Travelex. Cada entrada referencia o ponto no arquivo de origem e cita os anexos relevantes do DRNF.
+Este capítulo foi migrado para a pasta [`registros/`](../registros/) na raiz do repositório, onde a consolidação é feita de forma segmentada por tipo (pendências, contradições, incertezas, aprofundamentos) e, dentro de cada tipo, por artefato de origem (DRNF, IDD). Decisões tomadas ficam em [`registros/decisoes.md`](../registros/decisoes.md). Os IDs `IDD-*-OPEN-*` permanecem endereçáveis por busca direta nos arquivos de `registros/`.
 
-### 14.1 Tabela consolidada
+Para a convenção completa, consulte [`registros/README.md`](../registros/README.md).
 
-| ID | Arquivo | Descrição curta | Natureza | Referência DRNF |
-|---|---|---|---|---|
-| IDD-CTX-OPEN-001 | 1 | Orquestração da cadeia pós-aprovação Travelex | Proposto | Anexo H-01 |
-| IDD-CTX-OPEN-002 | 1 | Rota do BC Protege+ (via Travelex JD ou direta) | Proposto | Anexo I-02, H-09 |
-| IDD-CTX-OPEN-003 | 1 | Rota da Receita Federal | Proposto | Anexo H-04 |
-| IDD-CTX-OPEN-004 | 1 | Integração Raiz CNPJ sem story criada | Proposto, Bloqueado | Anexo H-13 |
-| IDD-CTX-OPEN-005 | 1 | Gateway único versus múltiplos endpoints de webhook na Travelex | Proposto | Anexo H-25 |
-| IDD-CNL-OPEN-001 | 1 | Camada adicional de autenticação na API Travelex | Proposto | Anexo H-09, J-08 |
-| IDD-CNL-OPEN-002 | 1 | Arquitetura de endpoints de webhook na Travelex | Proposto | Anexo H-25 |
-| IDD-CNL-OPEN-003 | 1 | Mecanismo do endpoint de ack | Em Revisão | `INT-WHK-010`, `DEP-WHK-003` |
-| IDD-CNL-OPEN-004 | 1 | Política de disparo de canais cliente por evento | Proposto | Anexo H-17, `DEP-OPR-005` |
-| IDD-CNL-OPEN-005 | 1 | Redação de mensagens genéricas anti tipping-off | Proposto | Anexo H-17 |
-| IDD-EPT-GL-OPEN-001 | 2 | Payload completo da API LGPD | Em Revisão | Anexo H-19, `LGP-DIR-001..008` |
-| IDD-EPT-GL-OPEN-002 | 2 | Endpoints administrativos adicionais Guardline | Fora de escopo | Documento operacional separado |
-| IDD-EPT-TVX-OPEN-001 | 2 | Contratos completos dos 9 endpoints Travelex em parcial | Proposto | Anexo H-01, H-06, H-07, H-09, J-07, J-08 |
-| IDD-EPT-TVX-OPEN-002 | 2 | Desbloqueio dos 3 endpoints em estado Proposto, Bloqueado (IB PF, IB PJ, Raiz CNPJ) | Proposto, Bloqueado | Anexo H-10, H-11, H-13 |
-| IDD-EPT-TVX-OPEN-003 | 2 | Natureza do procedimento NAT | Proposto | Anexo H-07 |
-| IDD-EPT-TVX-OPEN-004 | 2 | Rota do BC Protege+ | Proposto | Anexo I-02 |
-| IDD-EPT-TVX-OPEN-005 | 2 | Rota da Receita Federal | Proposto | Anexo H-04 |
-| IDD-EPT-TVX-OPEN-006 | 2 | Compensação em falha de cadeia pós-aprovação | Em Revisão | `DEP-FBK-007` |
-| IDD-EPT-TVX-OPEN-007 | 2 | Política de disparo de canais cliente | Proposto | `IDD-CNL-OPEN-004` |
-| IDD-EVT-OPEN-001 | 2 | Esquemas exatos do campo `data` por evento | Em Revisão | Formalização em OpenAPI |
-| IDD-EVT-OPEN-002 | 2 | Eventos adicionais potencialmente necessários | Proposto | Decisão conjunta |
-| IDD-EVT-OPEN-003 | 2 | Semântica de `onboarding.completed` | Em Revisão | `INT-IFR-003`, `INT-WHK-004` |
-| IDD-EVT-OPEN-004 | 2 | `secure_link_url` em `onboarding.pending` | Proposto | Anexo H-25 |
-| IDD-EVT-OPEN-005 | 2 | Evento dedicado por motivo de encerramento | Proposto | DRF Encerramento |
-| IDD-EVT-PM-OPEN-001 | 2 | Evento PostMessage `language-changed` | Proposto | `CLI-INT-003` |
-| IDD-EVT-PM-OPEN-002 | 2 | Política em eventos PostMessage duplicados | Em Revisão | Guia de integração futuro |
-| IDD-BUR-OPEN-001 | 2 | Rotas exatas de BC Protege+ e Receita Federal | Proposto | `IDD-CTX-OPEN-002`, `IDD-CTX-OPEN-003` |
-| IDD-BUR-OPEN-002 | 2 | Valores numéricos de timeout, retries e backoff por bureau | Em Revisão | `DEP-FBK-001`, Anexo J-09 |
-| IDD-BUR-OPEN-003 | 2 | Ativação e critérios do workflow permissivo GoodGuys | Proposto | Anexo H-12 |
-| IDD-BUR-OPEN-004 | 2 | Cadência de refresh de listas restritivas | Proposto | Anexo H-14 |
-| IDD-SEQ-S1-OPEN-001 | 3 | Ordem exata da cadeia pós-aprovação Travelex | Proposto | `IDD-CTX-OPEN-001` |
-| IDD-SEQ-S1-OPEN-002 | 3 | Rota do BC Protege+ | Proposto | `IDD-CTX-OPEN-002` |
-| IDD-SEQ-S1-OPEN-003 | 3 | Rota da Receita Federal | Proposto | `IDD-CTX-OPEN-003` |
-| IDD-SEQ-S1-OPEN-004 | 3 | Tratamento de ABA FATCA em cliente estrangeiro | Proposto | DRF Step 5 |
-| IDD-SEQ-S1-OPEN-005 | 3 | Tratamento de falha em cadeia pós-aprovação | Proposto | `DEP-FBK-007` |
-| IDD-SEQ-S2-OPEN-001 | 3 | Critério de `onboarding.blocked` versus `onboarding.rejected` | Proposto | `IDD-EVT-OPEN-002` |
-| IDD-SEQ-S2-OPEN-002 | 3 | Período de carência após BLOCK | Proposto | Anexo H-17 |
-| IDD-SEQ-S2-OPEN-003 | 3 | Conteúdo da mensagem genérica em BLOCK | Proposto | `IDD-CNL-OPEN-005` |
-| IDD-SEQ-S3-OPEN-001 | 3 | Protocolo de decisão em múltiplas filas simultâneas | Em Revisão | DRF Step 6 |
-| IDD-SEQ-S3-OPEN-002 | 3 | Webhooks intermediários em reclassificações | Proposto | `AUD-LOG-003` |
-| IDD-SEQ-S3-OPEN-003 | 3 | Alertas proativos por SLA de mesa | Proposto | Anexo G |
-| IDD-SEQ-S4-OPEN-001 | 3 | Geração do `secure_link_url` | Proposto | `IDD-EVT-OPEN-004` |
-| IDD-SEQ-S4-OPEN-002 | 3 | Prazos default por tipo de pendência | Proposto | Anexo H-15 |
-| IDD-SEQ-S4-OPEN-003 | 3 | Arquivamento automático em não resposta | Proposto | `IDD-EVT-OPEN-002` |
-| IDD-SEQ-S5-OPEN-001 | 3 | Semântica de `actionType: UPDATE` | Proposto | `EP-GL-002` |
-| IDD-SEQ-S5-OPEN-002 | 3 | Escalonamento de canal por nível de alerta | Proposto | `IDD-CNL-OPEN-004` |
-| IDD-SEQ-S5-OPEN-003 | 3 | Comunicação a parceiro ou comercial em ausência de Re-KYC | Proposto | DRF Step 8 |
-| IDD-SEQ-S6-OPEN-001 | 3 | Endpoint Guardline para registro de bloqueio por Diretoria | Proposto | DRF Step 8 |
-| IDD-SEQ-S6-OPEN-002 | 3 | SLA de aprovação da Diretoria Travelex | Proposto | `DEP-OPR-002` |
-| IDD-SEQ-S6-OPEN-003 | 3 | Mecânica de desbloqueio pós-Re-KYC | Proposto | `INT-WHK-004` |
-| IDD-SEQ-S6-OPEN-004 | 3 | Política em caso de bloqueio prolongado | Proposto | DRF Encerramento |
-| IDD-SEQ-S7-OPEN-001 | 3 | Endpoint Guardline para encerramento voluntário | Proposto | DRF Encerramento |
-| IDD-SEQ-S7-OPEN-002 | 3 | Propagação interna Travelex em encerramento | Proposto | OPERTVX-1768 |
-| IDD-SEQ-S7-OPEN-003 | 3 | Pendência identificada por N1 em encerramento | Proposto | DRF Encerramento |
-| IDD-SEQ-S8-OPEN-001 | 3 | Gatilhos automáticos do motor para encerramento compulsório | Proposto | `DSP-REF-002` |
-| IDD-SEQ-S8-OPEN-002 | 3 | Evento dedicado para abertura de caso compulsório | Proposto | `IDD-EVT-OPEN-002` |
-| IDD-SEQ-S8-OPEN-003 | 3 | Redação da mensagem genérica em compulsório | Proposto | `IDD-CNL-OPEN-005` |
-| IDD-SEQ-S9-OPEN-001 | 3 | Critério de inatividade para desinteresse comercial | Proposto | Anexo H-08 |
-| IDD-SEQ-S9-OPEN-002 | 3 | Fluxo de UI na CMP para solicitação | Em Revisão | DRF Encerramento |
-| IDD-SEQ-S9-OPEN-003 | 3 | Conteúdo da mensagem em desinteresse | Proposto | `IDD-CNL-OPEN-005` |
-| IDD-ORC-OPEN-001 | 3 | Formalização da orquestração pós-aprovação | Proposto | `IDD-CTX-OPEN-001` |
-| IDD-ORC-OPEN-002 | 3 | Evento dedicado `onboarding.closure_initiated` | Proposto | `IDD-SEQ-S8-OPEN-002` |
-| IDD-ERR-OPEN-001 | 3 | Parâmetros numéricos de retry e circuit breaker | Em Revisão | `DEP-FBK-001`, Anexo J-09 |
-| IDD-ERR-OPEN-002 | 3 | Compensação em falha de cadeia pós-aprovação | Proposto | `IDD-SEQ-S1-OPEN-005` |
-| IDD-ERR-OPEN-003 | 3 | Interface de reprocessamento de DLQ | Em Revisão | `INT-WHK-009` |
-| IDD-PRI-OPEN-001 | 4 | Ordenação exata entre Matera abertura, SOCC registro e IB | Proposto | `IDD-CTX-OPEN-001` |
-| IDD-PRI-OPEN-002 | 4 | Critério de go-live por fase | Proposto | Decisão conjunta |
-| IDD-DAT-OPEN-001 | 4 | Esquemas detalhados de `data` por webhook | Em Revisão | `IDD-EVT-OPEN-001` |
-| IDD-DAT-OPEN-002 | 4 | Regras de mascaramento por tipo de campo | Proposto | Anexo H-27, J-05 |
-| IDD-DAT-OPEN-003 | 4 | Política de exportação de Dossiê | Proposto | `LGP-DOS-002`, `LGP-DOS-003` |
-| IDD-DAT-OPEN-004 | 4 | JSON estruturado acompanhando Dossiê PDF | Proposto | `LGP-DOS-002` |
-
-### 14.2 Agregação por classificação
-
-| Estado | Quantidade |
-|---|---|
-| Em Revisão | 16 |
-| Proposto | 52 |
-| Proposto, Bloqueado | 2 |
-| Fora de escopo do IDD | 1 |
-
-A soma dá 71 itens, conforme a tabela em 14.1. A distribuição reflete a aplicação da política de atribuição de estado de `§1.4.3` do Arquivo 1: items de origem Guardline e items de fronteira com autoridade estrutural Guardline foram classificados como Em Revisão; todos os demais, como Proposto. Nenhum item foi classificado como Homologado nesta versão.
-
-### 14.3 Próximos passos sugeridos
-
-A partir desta consolidação, a sugestão prática é:
-
-1. Revisar a tabela em reunião conjunta Guardline e Travelex, começando pelos itens marcados Proposto, Bloqueado, que são os de maior risco ao cronograma (OPERTVX-1771, OPERTVX-1772, Raiz CNPJ e derivados).
-2. Resolver os itens em Proposto diretamente vinculados à cadeia pós-aprovação (`IDD-CTX-OPEN-001`, `IDD-ORC-OPEN-001`, `IDD-SEQ-S1-OPEN-001`), que são pré-requisito para o go-live conforme `IDD-PRI-002`.
-3. Formalizar contratos OpenAPI para os endpoints consolidados no Capítulo 5 do Arquivo 2, começando pela Fase 1 do grafo (§12.2), permitindo a elevação desses itens de Proposto para Em Revisão e subsequentemente a Homologado após adendo.
-4. Preencher os endpoints Travelex em Proposto com contratos acordados em adendo, cobrindo minimamente a Fase 3.
-5. Revisar este IDD mensalmente em conjunto com DRNF e DRF, promovendo itens de Proposto para Em Revisão conforme discussão bilateral avança, e de Em Revisão para Homologado conforme adendos forem assinados.
-
-Nenhuma medida agregada de "prontidão global" é oferecida nesta versão por princípio de ceticismo: nenhum item está Homologado, e a elevação de estado exige validação bilateral evidente em documento. O progresso é mensurável pela contagem de itens em cada estado, acompanhada em revisão mensal.
