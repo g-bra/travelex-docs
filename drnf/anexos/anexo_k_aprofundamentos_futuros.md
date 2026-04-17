@@ -16,8 +16,8 @@
 
 | Versão | Data | Autor | Alterações |
 |---|---|---|---|
-| 0.1 | 2026-04-15 | Guardline | Versão inicial com 9 aprofundamentos K.1 a K.9. |
 | 0.2 | 2026-04-17 | Guardline | Conteúdo migrado para `registros/aprofundamentos.md`. |
+| 0.1 | 2026-04-15 | Guardline | Versão inicial com 9 aprofundamentos K.1 a K.9. |
 
 ---
 

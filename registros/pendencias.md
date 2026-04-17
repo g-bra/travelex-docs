@@ -13,6 +13,12 @@ A segmentação primária é por artefato de origem; dentro de cada artefato, as
 | Status | Em elaboração |
 | Autoria | Guardline |
 
+## Histórico de alterações
+
+| Versão | Data | Autor | Alterações |
+|---|---|---|---|
+| 0.1 | 2026-04-17 | Guardline | Versão inicial. Consolidação do antigo DRNF Anexo H (29 itens H-01..H-29) com os itens de natureza pendência originados no IDD (descrições curtas da Lista Mestre do Arquivo 4 §14.1, preservando IDs `IDD-*-OPEN-*`). Itens decididos em 2026-04-17 (cinco, de IDD-CTX-OPEN-001 a 004 e respectivas cascatas) foram omitidos desta tabela e registrados em `decisoes.md`. |
+
 ## DRNF
 
 Itens originados no Documento de Requisitos Não Funcionais. A numeração `H-*` é preservada da versão anterior (DRNF Anexo H até 0.2).
@@ -102,9 +108,3 @@ Itens originados no Integration Design Document. A numeração `IDD-*` é preser
 | IDD-DAT-OPEN-002 | IDD §13 | Regras de mascaramento por tipo de campo em logs e relatórios. | Espelha H-27. | `incertezas.md` J-05 |
 | IDD-DAT-OPEN-003 | IDD §13 | Política de exportação de Dossiê para a Travelex (sob demanda, em lote, em eventos específicos). | Decisão conjunta. | `LGP-DOS-002`, `LGP-DOS-003` |
 | IDD-DAT-OPEN-004 | IDD §13 | Estrutura JSON estruturada acompanhando o Dossiê PDF. | Formalizar em adendo. | `LGP-DOS-002` |
-
-## Histórico de alterações
-
-| Versão | Data | Autor | Alterações |
-|---|---|---|---|
-| 0.1 | 2026-04-17 | Guardline | Versão inicial. Consolidação do antigo DRNF Anexo H (29 itens H-01..H-29) com os itens de natureza pendência originados no IDD (descrições curtas da Lista Mestre do Arquivo 4 §14.1, preservando IDs `IDD-*-OPEN-*`). Itens decididos em 2026-04-17 (cinco, de IDD-CTX-OPEN-001 a 004 e respectivas cascatas) foram omitidos desta tabela e registrados em `decisoes.md`. |

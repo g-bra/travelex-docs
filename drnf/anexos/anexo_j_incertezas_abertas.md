@@ -16,9 +16,9 @@
 
 | Versão | Data | Autor | Alterações |
 |---|---|---|---|
-| 0.1 | 2026-04-15 | Guardline | Versão inicial com 20 incertezas. |
-| 0.2 | 2026-04-17 | Guardline | Inclusão de J-21. |
 | 0.3 | 2026-04-17 | Guardline | Conteúdo migrado para `registros/incertezas.md`. |
+| 0.2 | 2026-04-17 | Guardline | Inclusão de J-21. |
+| 0.1 | 2026-04-15 | Guardline | Versão inicial com 20 incertezas. |
 
 ---
 

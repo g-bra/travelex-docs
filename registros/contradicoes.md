@@ -13,6 +13,13 @@ A numeração `I-*` é preservada da versão anterior (DRNF Anexo I até 0.2).
 | Status | Em elaboração |
 | Autoria | Guardline |
 
+## Histórico de alterações
+
+| Versão | Data | Autor | Alterações |
+|---|---|---|---|
+| 0.1 | 2026-04-17 | Guardline | Versão inicial. Consolidação do antigo DRNF Anexo I (21 contradições I-01..I-21 da versão 0.2). |
+
+
 ## DRNF
 
 ### Divergências entre DRF, RNF anterior e tickets Jira
@@ -48,9 +55,3 @@ Não há contradições intrínsecas originadas no IDD nesta versão. Itens clas
 ## Resolução e acompanhamento
 
 Cada entrada é acompanhada até sua reconciliação ou até sua migração para `pendencias.md` (quando depender de definição externa) ou `incertezas.md` (quando a incerteza persistir). O acompanhamento ocorre no ciclo de revisão mensal da Guardline sobre a consolidação DRF e DRNF, com comunicação à Travelex nos marcos pertinentes.
-
-## Histórico de alterações
-
-| Versão | Data | Autor | Alterações |
-|---|---|---|---|
-| 0.1 | 2026-04-17 | Guardline | Versão inicial. Consolidação do antigo DRNF Anexo I (21 contradições I-01..I-21 da versão 0.2). |

@@ -16,8 +16,8 @@
 
 | Versão | Data | Autor | Alterações |
 |---|---|---|---|
-| 0.1 | 2026-04-17 | Guardline | Versão inicial. |
 | 0.2 | 2026-04-17 | Guardline | Centralização de pendências e aprofundamentos em `registros/`. Tabelas "Pontos de detalhamento" em §4.3, §5.4, §6.3, §7.3 e §8.3 substituídas por ponteiros. Atualização da tabela §5.1 (EP-TVX-020 Raiz CNPJ após decisão D-004) e §8.1 (BUR-001 BC Protege+ após D-002, BUR-002 Receita Federal após D-003). |
+| 0.1 | 2026-04-17 | Guardline | Versão inicial. |
 
 ---
 

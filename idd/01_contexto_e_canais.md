@@ -17,10 +17,10 @@
 
 | Versão | Data | Autor | Alterações |
 |---|---|---|---|
-| 0.1 | 2026-04-17 | Guardline | Versão inicial. Capítulos 1 e 2. |
-| 0.2 | 2026-04-17 | Guardline | Revisão do diagrama C4 nível 1 em §2.1: seta Guardline → Travelex unidirecional; novo box Portal Parceiro separado, consumindo API Guardline; remoção do box Representante legal; rótulo do cliente simplificado para PF/PJ; arco do cliente atualizado para acesso via site Travelex; canais de comunicação da Travelex passam a atingir três destinos (Cliente, Fernanda, Portal Parceiro). Notas de leitura revisadas. |
-| 0.3 | 2026-04-17 | Guardline | Revisão da tabela §2.3.1 de atores humanos: linha de Cliente final PJ atualizada de 11 para 12 segmentos (PJ Comum e 11 específicos), conforme Resumo Executivo do DRF (15 jornadas totais, 4 tipos); linha de Representante legal do menor preservada e marcada como incerta quanto ao escopo operacional de MVP; inclusão da linha Analista N2 Cadastro como incerto por ausência no DRF, com referências cruzadas a DRNF Anexo H e Anexo I. |
 | 0.4 | 2026-04-17 | Guardline | Centralização de pendências, contradições, incertezas e aprofundamentos em `registros/` na raiz do repositório. Tabelas "Pontos de detalhamento" em §2.5 e §3.9 substituídas por ponteiros. Notas de leitura de §2.1 e §2.2 atualizadas para refletir as decisões D-001 (orquestração Travelex), D-002 (BC Protege+ via intermediação Travelex) e D-003 (Receita Federal direta pela Guardline). |
+| 0.3 | 2026-04-17 | Guardline | Revisão da tabela §2.3.1 de atores humanos: linha de Cliente final PJ atualizada de 11 para 12 segmentos (PJ Comum e 11 específicos), conforme Resumo Executivo do DRF (15 jornadas totais, 4 tipos); linha de Representante legal do menor preservada e marcada como incerta quanto ao escopo operacional de MVP; inclusão da linha Analista N2 Cadastro como incerto por ausência no DRF, com referências cruzadas a DRNF Anexo H e Anexo I. |
+| 0.2 | 2026-04-17 | Guardline | Revisão do diagrama C4 nível 1 em §2.1: seta Guardline → Travelex unidirecional; novo box Portal Parceiro separado, consumindo API Guardline; remoção do box Representante legal; rótulo do cliente simplificado para PF/PJ; arco do cliente atualizado para acesso via site Travelex; canais de comunicação da Travelex passam a atingir três destinos (Cliente, Fernanda, Portal Parceiro). Notas de leitura revisadas. |
+| 0.1 | 2026-04-17 | Guardline | Versão inicial. Capítulos 1 e 2. |
 
 ---
 

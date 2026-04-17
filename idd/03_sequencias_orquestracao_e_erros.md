@@ -16,8 +16,8 @@
 
 | Versão | Data | Autor | Alterações |
 |---|---|---|---|
-| 0.1 | 2026-04-17 | Guardline | Versão inicial. |
 | 0.2 | 2026-04-17 | Guardline | Centralização de pendências em `registros/`. Tabelas "Pontos de detalhamento" em §9.1 a §9.9, §10.3 e §11.7 substituídas por ponteiros. Notas de diagrama da sequência S1 (e nota similar em S6) atualizadas para refletir decisão D-001 (orquestração interna Travelex) em lugar do rótulo "Ordem a confirmar com Travelex". Abertura do Capítulo 9 reescrita em linha com D-001. |
+| 0.1 | 2026-04-17 | Guardline | Versão inicial. |
 
 ---
 

@@ -11,6 +11,12 @@ Temas cuja cobertura estrutural foi intencionalmente reduzida, com detalhamento 
 | Status | Em elaboração |
 | Autoria | Guardline |
 
+## Histórico de alterações
+
+| Versão | Data | Autor | Alterações |
+|---|---|---|---|
+| 0.1 | 2026-04-17 | Guardline | Versão inicial. Consolidação do antigo DRNF Anexo K (9 aprofundamentos K.1 a K.9) com os itens de natureza aprofundamento originados no IDD. |
+
 ## DRNF
 
 ### K.1 Catálogo completo de erros por domínio
@@ -116,9 +122,3 @@ Itens originados no IDD de natureza aprofundamento. Preservam os IDs `IDD-*-OPEN
 | IDD-EVT-PM-OPEN-001 | IDD §7 | Evento PostMessage opcional `language-changed` quando o cliente alterna idioma no iframe. | Avaliar inclusão em revisão de contrato do iframe. Ver `CLI-INT-003`. |
 | IDD-EVT-PM-OPEN-002 | IDD §7 | Política em relação a eventos PostMessage duplicados (por exemplo, `ready` reenviado após resumption). | Convenção recomendada em guia de integração futuro. |
 | IDD-DAT-OPEN-001 | IDD §13 | Esquemas detalhados de `data` por webhook. | Espelha `IDD-EVT-OPEN-001`. Formalização em OpenAPI. |
-
-## Histórico de alterações
-
-| Versão | Data | Autor | Alterações |
-|---|---|---|---|
-| 0.1 | 2026-04-17 | Guardline | Versão inicial. Consolidação do antigo DRNF Anexo K (9 aprofundamentos K.1 a K.9) com os itens de natureza aprofundamento originados no IDD. |

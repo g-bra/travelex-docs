@@ -16,8 +16,8 @@
 
 | Versão | Data | Autor | Alterações |
 |---|---|---|---|
-| 0.1 | 2026-04-17 | Guardline | Versão inicial. |
 | 0.2 | 2026-04-17 | Guardline | Centralização de pendências em `registros/`. Tabelas "Pontos de detalhamento" em §12.4 e §13.6 substituídas por ponteiros. §14 (lista mestre consolidada, subseções 14.1, 14.2, 14.3) foi reduzida a ponteiro à pasta `registros/`, onde o conteúdo vive de forma viva e segmentada. Decisão D-001 em `registros/decisoes.md` fecha `IDD-PRI-OPEN-001` (ordenação Matera/SOCC/IB é decisão interna Travelex). |
+| 0.1 | 2026-04-17 | Guardline | Versão inicial. |
 
 ---
 

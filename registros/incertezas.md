@@ -11,6 +11,12 @@ Questões abertas que dependem de dados, experiência operacional ou decisão es
 | Status | Em elaboração |
 | Autoria | Guardline |
 
+## Histórico de alterações
+
+| Versão | Data | Autor | Alterações |
+|---|---|---|---|
+| 0.1 | 2026-04-17 | Guardline | Versão inicial. Consolidação do antigo DRNF Anexo J (0.2) com 17 incertezas técnicas, 3 de metaprocesso e 1 (J-21) sobre escopo operacional do Representante legal do menor. Inclusão, sob seção IDD, do item IDD-CTX-OPEN-005 (gateway de webhook) e da referência cruzada `IDD-CNL-OPEN-002`. |
+
 ## DRNF
 
 ### Incertezas técnicas e operacionais
@@ -58,9 +64,3 @@ Itens originados no IDD de natureza incerteza. Os itens `IDD-CTX-OPEN-005` e `ID
 ## Acompanhamento
 
 Incertezas são revistas a cada ciclo de revisão do DRNF. Resoluções são registradas em `decisoes.md` com indicação do adendo ou decisão que as encerrou. Novas incertezas identificadas em operação real são acrescentadas ao arquivo com a mesma disciplina.
-
-## Histórico de alterações
-
-| Versão | Data | Autor | Alterações |
-|---|---|---|---|
-| 0.1 | 2026-04-17 | Guardline | Versão inicial. Consolidação do antigo DRNF Anexo J (0.2) com 17 incertezas técnicas, 3 de metaprocesso e 1 (J-21) sobre escopo operacional do Representante legal do menor. Inclusão, sob seção IDD, do item IDD-CTX-OPEN-005 (gateway de webhook) e da referência cruzada `IDD-CNL-OPEN-002`. |

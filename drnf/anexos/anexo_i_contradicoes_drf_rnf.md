@@ -16,9 +16,9 @@
 
 | Versão | Data | Autor | Alterações |
 |---|---|---|---|
-| 0.1 | 2026-04-15 | Guardline | Versão inicial com 19 contradições. |
-| 0.2 | 2026-04-17 | Guardline | Inclusão de I-20 e I-21. |
 | 0.3 | 2026-04-17 | Guardline | Conteúdo migrado para `registros/contradicoes.md`. |
+| 0.2 | 2026-04-17 | Guardline | Inclusão de I-20 e I-21. |
+| 0.1 | 2026-04-15 | Guardline | Versão inicial com 19 contradições. |
 
 ---
 

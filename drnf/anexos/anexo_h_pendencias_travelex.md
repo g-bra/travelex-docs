@@ -16,9 +16,9 @@
 
 | Versão | Data | Autor | Alterações |
 |---|---|---|---|
-| 0.1 | 2026-04-15 | Guardline | Versão inicial com 26 itens. |
-| 0.2 | 2026-04-17 | Guardline | Expansão de H-02 para cobrir riscos e prazos; inclusão de H-28 e H-29. |
 | 0.3 | 2026-04-17 | Guardline | Conteúdo migrado para `registros/pendencias.md` na raiz do repositório. Este arquivo permanece como redirecionamento estável, preservando referências cruzadas pré-existentes (citações "Anexo H" e IDs `H-*`). |
+| 0.2 | 2026-04-17 | Guardline | Expansão de H-02 para cobrir riscos e prazos; inclusão de H-28 e H-29. |
+| 0.1 | 2026-04-15 | Guardline | Versão inicial com 26 itens. |
 
 ---
 
