@@ -7,7 +7,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versão | 0.2 |
+| Versão | 0.4 |
 | Data | 2026-04-17 |
 | Status | Em elaboração |
 | Autoria | Guardline |
@@ -16,6 +16,8 @@
 
 | Versão | Data | Autor | Alterações |
 |---|---|---|---|
+| 0.4 | 2026-04-17 | Guardline | Inclusão de `IDD-PRI-005` em §12.3 declarando Parceiro como primeiro canal a ser entregue. Nova §12.5 Priorização por canal, listando artefatos exclusivos do canal Parceiro e suas dependências sobre sequências `S_PAR_*`, endpoints `EP-GL-010` a `EP-GL-012`, DRNF Seção 11 e `canais/parceiro/`. |
+| 0.3 | 2026-04-17 | Guardline | Atualização da linha de OPERTVX-1761 na tabela §12.3 Fase 2: existência da API sob revisão arquitetural Travelex, referenciando `IDD-EPT-TVX-OPEN-003` em `registros/incertezas.md`. |
 | 0.2 | 2026-04-17 | Guardline | Centralização de pendências em `registros/`. Tabelas "Pontos de detalhamento" em §12.4 e §13.6 substituídas por ponteiros. §14 (lista mestre consolidada, subseções 14.1, 14.2, 14.3) foi reduzida a ponteiro à pasta `registros/`, onde o conteúdo vive de forma viva e segmentada. Decisão D-001 em `registros/decisoes.md` fecha `IDD-PRI-OPEN-001` (ordenação Matera/SOCC/IB é decisão interna Travelex). |
 | 0.1 | 2026-04-17 | Guardline | Versão inicial. |
 
@@ -120,7 +122,7 @@ Com as fundações, a verificação inicial orquestra as chamadas e o fluxo do c
 |---|---|---|---|
 | API de verificação inicial de documento | OPERTVX-1762 | Proposto (timeout total em I-19) | Fase 1 |
 | API de consulta CEP | OPERTVX-1763 | Proposto (escolha entre ViaCEP e Correios pendente) | Nenhuma |
-| API de validação de parceiros e comerciais | OPERTVX-1761 | Em Revisão | Nenhuma |
+| API de validação de parceiros e comerciais | OPERTVX-1761 | Em Revisão (existência da API sob revisão arquitetural Travelex, `registros/incertezas.md` IDD-EPT-TVX-OPEN-003) | Nenhuma |
 | API de armazenamento de documentos | OPERTVX-1764 | Em Revisão | Nenhuma |
 
 #### Fase 3: Ciclo de vida de conta
@@ -182,6 +184,22 @@ Os itens abaixo não entraram nas seis fases por falta de definição. Entram na
 | IDD-PRI-002 | Itens da Fase 3 (ciclo de vida de conta) que dependem de contratos a definir (RF-API-005, RF-API-006) DEVEM ser formalizados em adendo antes de implementação. | MUST |
 | IDD-PRI-003 | Desbloqueio de OPERTVX-1771 e OPERTVX-1772 (IB Reais PF e PJ) é pré-requisito para ativação de Fase 4. Enquanto permanecerem bloqueados, o caminho completo de ativação de cliente correntista NÃO é viável. | MUST |
 | IDD-PRI-004 | A ordem das fases pode ser ajustada conjuntamente entre Guardline e Travelex, desde que preservadas as dependências funcionais explícitas no grafo da §12.1. | MAY |
+| IDD-PRI-005 | O canal Parceiro é o primeiro canal a ser entregue em produção. As sequências `S_PAR_01` a `S_PAR_07` do Arquivo 3 e os endpoints `EP-GL-010` a `EP-GL-012` do Arquivo 2 DEVEM estar homologados antes do go-live. Canais B2C e Comercial entram em fases subsequentes, reutilizando ≈70% do trabalho produzido para o Parceiro. | MUST |
+
+### 12.5 Priorização por canal
+
+O canal Parceiro é o único canal em preparação para primeira entrega e concentra a maioria dos artefatos específicos. A tabela abaixo mostra os itens exclusivos do canal e suas dependências.
+
+| Item | Arquivo | Dependência |
+|---|---|---|
+| Sequência `S_PAR_01` (iframe direto) | `idd/03_sequencias_orquestracao_e_erros.md` §9.10 | `EP-GL-002`, `EP-GL-011`, webhook `WH-001` |
+| Sequência `S_PAR_02` (link whitelabel) | §9.11 | `EP-GL-010`, `EP-GL-002`, biometria facial iProov, `DEP-PTL-002` |
+| Sequência `S_PAR_03` (pendência) | §9.12 | `WH-005`, `EP-GL-012` |
+| Sequência `S_PAR_05` (Re-KYC) | §9.13 | `WH-007`, `WH-009`, SOCC Consulta (OPERTVX-1776) |
+| Sequência `S_PAR_07` (encerramento) | §9.14 | `OPERTVX-ENC-01` (endpoint único), `WH-010` |
+| Endpoints `EP-GL-010` a `EP-GL-012` | `idd/02_endpoints_e_eventos.md` §4.1 | Implementação Guardline |
+| Requisitos DRNF §11.2 | `drnf/secao_11_canais.md` | Adendo de homologação |
+| Artefatos `canais/parceiro/*` | `canais/parceiro/` | Ciclo de aprovação bilateral |
 
 ### 12.4 Pontos de detalhamento em priorização
 

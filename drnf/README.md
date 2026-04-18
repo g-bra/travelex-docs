@@ -14,6 +14,7 @@ Projeto de Onboarding Travelex Bank sobre plataforma Guardline.
 8. [Disponibilidade, resiliência e continuidade](secao_08_disponibilidade_resiliencia_continuidade.md)
 9. [Auditoria e forense](secao_09_auditoria_forense.md)
 10. [Governança de configuração do motor](secao_10_governanca_configuracao_motor.md)
+11. [Requisitos específicos de canal](secao_11_canais.md)
 
 ## Anexos
 
@@ -32,4 +33,4 @@ Projeto de Onboarding Travelex Bank sobre plataforma Guardline.
 
 ## Leitura recomendada
 
-Primeira passada: Seção 1 (Apresentação) para entender escopo, convenções e fora de escopo. Depois o corpo na ordem natural 2 a 10, que vai do contexto arquitetural aos controles transversais. Os anexos A a G podem ser lidos por demanda. Os anexos H, I, J são de acompanhamento vivo e devem ser revisados a cada ciclo com a Travelex. L é o mapa regulatório, útil em auditoria.
+Primeira passada: Seção 1 (Apresentação) para entender escopo, convenções e fora de escopo. Depois o corpo na ordem natural 2 a 10, que vai do contexto arquitetural aos controles transversais. A Seção 11 agrupa requisitos específicos por canal (Parceiro populado na versão 0.1; B2C e Comercial reservados para iteração futura) e é lida após a 10. Os anexos A a G podem ser lidos por demanda. Os anexos H, I, J são de acompanhamento vivo e devem ser revisados a cada ciclo com a Travelex. L é o mapa regulatório, útil em auditoria.

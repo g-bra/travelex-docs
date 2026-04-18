@@ -7,7 +7,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versão | 0.4 |
+| Versão | 0.5 |
 | Data | 2026-04-17 |
 | Status | Em elaboração |
 | Autoria | Guardline |
@@ -17,6 +17,7 @@
 
 | Versão | Data | Autor | Alterações |
 |---|---|---|---|
+| 0.5 | 2026-04-17 | Guardline | Inclusão de §3.10 Particularidades por canal, com ponteiros para `drnf/secao_11_canais.md` e `canais/<canal>/`, e relação das sequências `S_PAR_*` adicionadas ao Arquivo 3. |
 | 0.4 | 2026-04-17 | Guardline | Centralização de pendências, contradições, incertezas e aprofundamentos em `registros/` na raiz do repositório. Tabelas "Pontos de detalhamento" em §2.5 e §3.9 substituídas por ponteiros. Notas de leitura de §2.1 e §2.2 atualizadas para refletir as decisões D-001 (orquestração Travelex), D-002 (BC Protege+ via intermediação Travelex) e D-003 (Receita Federal direta pela Guardline). |
 | 0.3 | 2026-04-17 | Guardline | Revisão da tabela §2.3.1 de atores humanos: linha de Cliente final PJ atualizada de 11 para 12 segmentos (PJ Comum e 11 específicos), conforme Resumo Executivo do DRF (15 jornadas totais, 4 tipos); linha de Representante legal do menor preservada e marcada como incerta quanto ao escopo operacional de MVP; inclusão da linha Analista N2 Cadastro como incerto por ausência no DRF, com referências cruzadas a DRNF Anexo H e Anexo I. |
 | 0.2 | 2026-04-17 | Guardline | Revisão do diagrama C4 nível 1 em §2.1: seta Guardline → Travelex unidirecional; novo box Portal Parceiro separado, consumindo API Guardline; remoção do box Representante legal; rótulo do cliente simplificado para PF/PJ; arco do cliente atualizado para acesso via site Travelex; canais de comunicação da Travelex passam a atingir três destinos (Cliente, Fernanda, Portal Parceiro). Notas de leitura revisadas. |
@@ -30,13 +31,13 @@
 
 Este Integration Design Document, doravante **IDD**, descreve como os sistemas da Guardline e da Travelex se comunicam ao longo do ciclo de vida do onboarding. É o artefato narrativo que instancia os fluxos funcionais do DRF em termos concretos de chamadas, eventos, responsabilidades e ordem, sob as restrições não funcionais estabelecidas no DRNF.
 
-O IDD responde a três perguntas que nenhum dos outros artefatos endereça diretamente:
+O IDD responde a três perguntas específicas:
 
 1. Quem chama quem, em que ordem: dadas as funcionalidades do DRF e os contratos de API, qual é a sequência concreta de chamadas em cada cenário operacional.
 2. Quem orquestra o quê: para cada passo de um fluxo, qual domínio (Guardline, Travelex, bureau externo) detém a responsabilidade de coordenação, e qual passa a reagir a eventos.
 3. O que construir, com que prioridade: dados os fluxos e as dependências entre eles, qual ordem de implementação é necessária para viabilizar o primeiro go-live e os incrementos subsequentes.
 
-O IDD NÃO é um documento funcional (quem faz isso é o DRF), NÃO é documento de atributos de qualidade (quem faz isso é o DRNF) e NÃO substitui a especificação formal de cada endpoint (que é materializada em OpenAPI). É o traço que conecta os três.
+O IDD NÃO é um documento funcional (função do DRF), NÃO é documento de atributos de qualidade (função do DRNF) e NÃO substitui a especificação formal de cada endpoint (que é materializada em OpenAPI). É o traço que conecta os três.
 
 ### 1.2 Relação com DRF, DRNF e contratos OpenAPI
 
@@ -438,3 +439,19 @@ O IDD referencia esses canais quando uma sequência envolve alerta operacional (
 ### 3.9 Pontos de detalhamento neste capítulo
 
 Itens em aberto originados neste capítulo estão consolidados em [`registros/`](../registros/). Os itens `IDD-CNL-OPEN-001` a `IDD-CNL-OPEN-005` figuram em `registros/pendencias.md`; `IDD-CNL-OPEN-002` é referência cruzada ao item `IDD-CTX-OPEN-005` em `registros/incertezas.md`.
+
+### 3.10 Particularidades por canal
+
+Os canais de atendimento (B2C, Comercial, Parceiro) compartilham o mesmo pipeline universal (Steps 1 a 9 do DRF, sequências S1 a S9 do §9 deste IDD), mas divergem em ponto de entrada, visibilidade ao operador, canais de comunicação, obrigatoriedade de biometria facial e alguns comportamentos operacionais. As diferenças são tratadas em dois lugares complementares:
+
+- Requisitos normativos canal-específicos vivem no DRNF Seção 11 (`drnf/secao_11_canais.md`), organizados por área (segurança, integração, dependências Travelex, auditoria, LGPD).
+- Instanciações operacionais canal-específicas (persona, journey map, copy, matriz anti tipping-off, stakeholders, whitelabel quando aplicável) vivem em `canais/<canal>/`.
+
+No §9 deste IDD, sequências universais são prefixadas `S1` a `S9`. Variações canal-específicas usam prefixo `S_PAR_*` para Parceiro, `S_B2C_*` para B2C e `S_COM_*` para Comercial, acompanhando a convenção declarada em MANIFESTO §III.2. A relação completa entre sequências universais e canal-específicas aparece em §9 deste arquivo (quando §9 for atualizado) e em §12 do Arquivo 4 (priorização).
+
+Canal Parceiro é o primeiro canal com instanciação completa:
+
+- Instância documental: `canais/parceiro/`, nove artefatos em versão 0.1.
+- Requisitos DRNF canal-específicos: `drnf/secao_11_canais.md` §11.2 (15 requisitos).
+- Sequências dedicadas: `S_PAR_01`, `S_PAR_02`, `S_PAR_03`, `S_PAR_05`, `S_PAR_07` no Arquivo 3 do IDD.
+- Endpoints exclusivos de integração com o Portal do Parceiro: `RF-PTL-002`, `RF-PTL-003`, `RF-PTL-005` (catalogados como endpoints Guardline no Arquivo 2 §4.1); webhooks `RF-PTL-004`, `RF-PTL-006` (catalogados como webhooks canônicos no Arquivo 2 §6).

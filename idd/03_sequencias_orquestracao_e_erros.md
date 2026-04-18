@@ -7,7 +7,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versão | 0.2 |
+| Versão | 0.3 |
 | Data | 2026-04-17 |
 | Status | Em elaboração |
 | Autoria | Guardline |
@@ -16,6 +16,7 @@
 
 | Versão | Data | Autor | Alterações |
 |---|---|---|---|
+| 0.3 | 2026-04-17 | Guardline | Inclusão de cinco sequências canal-específicas para o canal Parceiro: `S_PAR_01` (onboarding pelo iframe direto), `S_PAR_02` (onboarding pelo link whitelabel), `S_PAR_03` (pendência com resposta pelo Portal), `S_PAR_05` (Re-KYC iniciado pelo Portal) e `S_PAR_07` (encerramento voluntário iniciado pelo Parceiro). Novas subseções §9.10 a §9.14. |
 | 0.2 | 2026-04-17 | Guardline | Centralização de pendências em `registros/`. Tabelas "Pontos de detalhamento" em §9.1 a §9.9, §10.3 e §11.7 substituídas por ponteiros. Notas de diagrama da sequência S1 (e nota similar em S6) atualizadas para refletir decisão D-001 (orquestração interna Travelex) em lugar do rótulo "Ordem a confirmar com Travelex". Abertura do Capítulo 9 reescrita em linha com D-001. |
 | 0.1 | 2026-04-17 | Guardline | Versão inicial. |
 
@@ -590,6 +591,227 @@ sequenceDiagram
 #### Pontos de detalhamento em S9
 
 `IDD-SEQ-S9-OPEN-001`, `IDD-SEQ-S9-OPEN-002` e `IDD-SEQ-S9-OPEN-003` estão em [`registros/pendencias.md`](../registros/pendencias.md).
+
+---
+
+### 9.10 Sequência S_PAR_01, onboarding B2B2C pelo iframe direto do Parceiro
+
+Variação da sequência S1 aplicada ao canal Parceiro em modo iframe direto. Pedro (parceiro) acessa o Portal do Parceiro, autentica-se, escolhe novo cadastro pelo parceiro, o Portal invoca o iframe Guardline com contexto do parceiro. O pipeline Steps 2 a 5 segue idêntico a S1, com diferenças pontuais em visibilidade, audiência da comunicação e ausência de biometria facial.
+
+```mermaid
+sequenceDiagram
+    participant Pedro as Pedro (Parceiro)
+    participant Portal as Portal do Parceiro (Travelex)
+    participant IframeGL as Iframe Guardline
+    participant APIGL as API Guardline
+    participant FPP as Motor FPP (Guardline)
+    participant APITVX as API Travelex
+    Pedro->>Portal: Login autenticado
+    Portal->>APIGL: GET /api/v1/partners/{id}/cases (EP-GL-011)
+    APIGL-->>Portal: lista dos 3 últimos cadastros do parceiro
+    Pedro->>Portal: Novo cadastro, modo iframe direto
+    Portal->>IframeGL: abre iframe com contexto (partner_id, actionType NEW, sessionToken)
+    IframeGL->>APIGL: POST /api/v1/onboarding/sessions (EP-GL-002)
+    APIGL-->>IframeGL: execution_id, token
+    Note over IframeGL: Pipeline Steps 2 a 4 sem biometria facial
+    FPP->>FPP: decide (ALLOW presumido)
+    FPP->>APITVX: webhook onboarding.approved (WH-001)
+    APITVX->>APITVX: orquestra SOCC, Matera, IB conforme D-001
+    APITVX->>Portal: atualiza status do caso
+    Portal-->>Pedro: Status "Aprovado"
+```
+
+#### Passos detalhados
+
+1. Pedro autentica-se no Portal do Parceiro (responsabilidade Travelex; `DEP-PTL-001`).
+2. Portal consulta casos do parceiro via `EP-GL-011`; Guardline filtra obrigatoriamente por `partner_id` conforme `SEG-SEG-001`.
+3. Pedro seleciona Novo Cadastro, modo iframe direto.
+4. Portal invoca iframe Guardline enviando contexto canônico (`partner_id`, `partner_name`, `actionType = NEW`, `sessionToken`).
+5. Iframe cria sessão via `EP-GL-002`, recebendo `execution_id` e token.
+6. Pipeline Steps 2 a 4 executa conforme DRF, sem biometria facial (ver `PAR-RN-3-02`, `PAR-RN-4-01`).
+7. Motor decide (ALLOW neste cenário feliz).
+8. Webhook `onboarding.approved` emitido à Travelex.
+9. Travelex orquestra internamente a cadeia pós-aprovação (D-001).
+10. Portal atualiza status do caso com base em mudanças emitidas pela Travelex. Pedro vê status canônico "Aprovado" no painel.
+
+#### Pontos de detalhamento em S_PAR_01
+
+Ausência de biometria facial é tratada no DRF (`PAR-RN-3-02`). Modelo de consumo do Portal sobre `EP-GL-*` é regido por `INT-PTL-*` do DRNF Seção 11.
+
+---
+
+### 9.11 Sequência S_PAR_02, onboarding B2B2C pelo link whitelabel
+
+Variação da sequência S1 aplicada ao canal Parceiro em modo whitelabel. Pedro gera link, envia ao cliente, cliente acessa em dispositivo próprio e preenche com biometria facial obrigatória.
+
+```mermaid
+sequenceDiagram
+    participant Pedro as Pedro (Parceiro)
+    participant Portal as Portal do Parceiro
+    participant APIGL as API Guardline
+    participant Cliente as Cliente final
+    participant IframeWL as Iframe Guardline (whitelabel)
+    participant FPP as Motor FPP
+    participant APITVX as API Travelex
+    Pedro->>Portal: Novo cadastro, modo link whitelabel
+    Pedro->>Portal: Informa email ou telefone do cliente
+    Portal->>APIGL: POST /api/v1/partners/{id}/whitelabel-links (EP-GL-010)
+    APIGL-->>Portal: token, url, validade 72h
+    Portal->>APITVX: Travelex envia link ao cliente por email ou SMS (DEP-PTL-002)
+    APITVX-->>Cliente: recebe link
+    Cliente->>IframeWL: abre link em dispositivo próprio
+    IframeWL->>APIGL: valida token, cria sessão (EP-GL-002)
+    APIGL-->>IframeWL: execution_id
+    Note over IframeWL: Pipeline Steps 2 a 4 com biometria facial obrigatória
+    FPP->>FPP: decide (ALLOW presumido)
+    FPP->>APITVX: webhook onboarding.approved (WH-001)
+    APITVX->>Portal: atualiza status
+    Portal-->>Pedro: Status "Aprovado"
+```
+
+#### Passos detalhados
+
+1. Pedro seleciona Novo Cadastro, modo link whitelabel, e informa canal de envio e destinatário.
+2. Portal invoca `EP-GL-010` para gerar link whitelabel; Guardline retorna token, URL e validade 72h conforme `SEG-WHL-*`.
+3. Travelex envia link ao cliente final por e-mail ou SMS (`DEP-PTL-002`).
+4. Caso permanece em status "Aguardando cliente" no painel de Pedro até primeiro acesso ou expiração do link.
+5. Cliente acessa link em dispositivo próprio, iframe carrega em modo whitelabel com identidade visual Travelex.
+6. Iframe cria sessão via `EP-GL-002`.
+7. Pipeline Steps 2 a 4 executa com biometria facial obrigatória (`B2C-RN-3-01` por simetria; `PAR-RN-3-01` no contexto do canal Parceiro).
+8. Motor decide ALLOW.
+9. Webhook `onboarding.approved`; Travelex orquestra cadeia pós-aprovação (D-001).
+10. Pedro vê status canônico "Aprovado" no painel.
+
+#### Variações e erros
+
+- Token expira em 72 horas sem acesso: caso muda status para "Link expirado". Pedro PODE gerar novo link (comportamento específico em `canais/parceiro/03_gaps_a_validar.md` GAP-003).
+- Biometria facial falha: política de retry/fallback/escalação pendente, ver GAP-002.
+
+#### Pontos de detalhamento em S_PAR_02
+
+Segurança do link regida por `SEG-WHL-001` a `SEG-WHL-004`. Identidade visual do link é Travelex por padrão (reconfirmar em bilateralmente conforme `canais/parceiro/design/whitelabel_customabilidade.md`).
+
+---
+
+### 9.12 Sequência S_PAR_03, pendência com resposta pelo Portal do Parceiro
+
+Variação da S4 aplicada ao canal Parceiro. Ao invés de link seguro enviado por e-mail ao cliente, a pendência é exibida no Portal do Parceiro; Pedro contata o cliente off-system e submete resposta pelo Portal.
+
+```mermaid
+sequenceDiagram
+    participant Mesa as Analista na CMP
+    participant APIGL as API Guardline
+    participant APITVX as API Travelex
+    participant Portal as Portal do Parceiro
+    participant Pedro as Pedro (Parceiro)
+    participant ClienteExt as Cliente (off-system)
+    Mesa->>APIGL: Cria pendência com template
+    APIGL->>APITVX: webhook onboarding.pending (WH-005, RF-PTL-004)
+    APITVX->>Portal: atualiza painel do caso com badge "Pendenciado"
+    Portal-->>Pedro: notificação visual de pendência
+    Pedro->>ClienteExt: contato por telefone, e-mail ou presencial
+    ClienteExt-->>Pedro: entrega documento ou informação
+    Pedro->>Portal: submete resposta (texto, anexos)
+    Portal->>APIGL: POST /api/v1/cases/{id}/pendencies/{pid}/responses (EP-GL-012)
+    APIGL->>Mesa: caso retorna à fila de reanálise
+    Note over Mesa: Reanálise sob four-eyes, decisão final
+```
+
+#### Passos detalhados
+
+1. Analista na CMP cria pendência usando template canônico e, opcionalmente, observações complementares anti tipping-off.
+2. Guardline emite webhook `onboarding.pending` (`WH-005`, referenciado como `RF-PTL-004` no canal Parceiro).
+3. Travelex recebe webhook e atualiza Portal do Parceiro para exibir badge "Pendenciado" no caso.
+4. Pedro é notificado visualmente no Portal.
+5. Pedro contata o cliente fora do sistema para obter documento ou informação.
+6. Pedro submete resposta (texto e anexos opcionais) pelo Portal.
+7. Portal invoca `EP-GL-012` (`RF-PTL-005`) para entregar resposta à Guardline.
+8. Guardline devolve o caso à fila que criou a pendência (N1 Cadastro, N2 PLD ou Fraude).
+9. Reanálise sob four-eyes; decisão final conforme Step 7 do DRF.
+
+#### Pontos de detalhamento em S_PAR_03
+
+Múltiplas pendências simultâneas têm comportamento pendente (GAP-006). Ciclo de lembretes automáticos (7, 14 e 30 dias) é descrito em `DRF-RN-7-11` e `DRF-RN-7-12`.
+
+---
+
+### 9.13 Sequência S_PAR_05, Re-KYC iniciado pelo Parceiro via Portal
+
+Variação da S5 aplicada ao canal Parceiro. Alertas de vencimento chegam ao Portal; Pedro inicia atualização pelo Portal abrindo iframe em modo UPDATE.
+
+```mermaid
+sequenceDiagram
+    participant Cron as Monitor de prazos (Guardline)
+    participant APIGL as API Guardline
+    participant APITVX as API Travelex
+    participant Portal as Portal do Parceiro
+    participant Pedro as Pedro (Parceiro)
+    participant IframeGL as Iframe Guardline (UPDATE)
+    Cron->>APIGL: detecta vencimento próximo (90, 60 ou 30 dias)
+    APIGL->>APITVX: webhook onboarding.rekyc_reminder (WH-007, RF-PTL-006)
+    APITVX->>Portal: atualiza painel com badge "Próximo do vencimento"
+    Pedro->>Portal: clica em "Iniciar atualização"
+    Portal->>IframeGL: abre iframe com actionType UPDATE e dados pré-preenchidos
+    Note over IframeGL: Pipeline Steps 2 a 5 com dados pré-preenchidos
+    APIGL->>APITVX: webhook onboarding.rekyc_approved (WH-009)
+    APITVX->>Portal: atualiza painel, novo prazo de Re-KYC
+```
+
+#### Passos detalhados
+
+1. Monitor de prazos da Guardline detecta vencimento próximo conforme nível de risco (90 dias Baixo, 60 Médio, 30 Alto ou VOSTRO).
+2. Guardline emite `onboarding.rekyc_reminder` (`WH-007`, referenciado como `RF-PTL-006` no canal Parceiro).
+3. Travelex atualiza Portal do Parceiro exibindo badge amarelo "Próximo do vencimento" no caso, ou vermelho "Vencido" quando aplicável.
+4. Pedro clica em "Iniciar atualização" no Portal.
+5. Portal abre iframe Guardline em modo UPDATE com dados pré-preenchidos do SOCC.
+6. Pipeline Steps 2 a 5 executa; motor recalcula score, pode alterar nível de risco.
+7. Com aprovação (ALLOW do motor ou aprovação em mesa), Guardline emite `onboarding.rekyc_approved`.
+8. Travelex atualiza Portal com novo prazo de Re-KYC calculado.
+
+#### Pontos de detalhamento em S_PAR_05
+
+UX distinta entre vencimento de documento individual (DRF `DRF-RN-8-13`) e Re-KYC completo está em gap canal-específico, ver GAP-007. Bloqueio efetivo de operação em caso de Re-KYC vencido exige aprovação da Diretoria Travelex conforme `DRF-RN-8-10`.
+
+---
+
+### 9.14 Sequência S_PAR_07, encerramento voluntário iniciado pelo Parceiro
+
+Variação da S7 aplicada ao canal Parceiro. Parceiro registra solicitação pelo Portal; fluxo idêntico ao universal a partir daí (N1 Cadastro, N2 PLD, efetivação via endpoint único).
+
+```mermaid
+sequenceDiagram
+    participant Pedro as Pedro (Parceiro)
+    participant Portal as Portal do Parceiro
+    participant APIGL as API Guardline
+    participant Mesa as Mesa CMP (N1 Cadastro, N2 PLD)
+    participant APITVX as API Travelex
+    Pedro->>Portal: Solicita encerramento voluntário para caso ativo
+    Portal->>APIGL: registra solicitação de encerramento
+    APIGL->>Mesa: caso entra em fila N1 Cadastro
+    Note over Mesa: N1 valida operações pendentes; N2 PLD valida obrigações regulatórias; four-eyes em ambos
+    Mesa->>APIGL: aprovação bilateral
+    APIGL->>APITVX: invoca OPERTVX-ENC-01 (endpoint único)
+    APITVX->>APITVX: cancela SOCC, Matera, Change atomicamente
+    APIGL->>APITVX: webhook onboarding.suspended (WH-010)
+    APITVX->>Portal: atualiza painel com status Encerrado
+    Portal-->>Pedro: confirmação do encerramento
+```
+
+#### Passos detalhados
+
+1. Pedro abre caso do cliente no Portal e seleciona Solicitar Encerramento.
+2. Portal envia solicitação à Guardline; caso entra na fila N1 Cadastro.
+3. N1 Cadastro valida ausência de operações pendentes, saldos, contratos vigentes (`DRF-RN-9-05`).
+4. N2 PLD valida obrigações regulatórias (`DRF-RN-9-06`).
+5. Ambas filas operam sob four-eyes (`DRF-RN-9-07`).
+6. Com aprovação bilateral, Guardline invoca endpoint único `OPERTVX-ENC-01`.
+7. Travelex cancela SOCC, Matera e Change em chamada atômica.
+8. Guardline emite `onboarding.suspended` com `suspension_reason: "voluntary"`.
+9. Portal atualiza status do caso para Encerrado. Pedro vê confirmação.
+
+#### Pontos de detalhamento em S_PAR_07
+
+Cenários compulsório e por desinteresse comercial seguem as sequências universais S8 e S9 com variações triviais (quem inicia a solicitação): Pedro no canal Parceiro pode iniciar S_PAR_07 (voluntário) e S9 (desinteresse); compulsório é sempre iniciado pelo lado Travelex, portanto usa S8 direto sem variação canal.
 
 ---
 

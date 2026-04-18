@@ -1,0 +1,495 @@
+{
+  "_meta": {
+    "titulo": "Copy deck do canal Parceiro (B2B2C)",
+    "versao": "0.1",
+    "data": "2026-04-17",
+    "status": "Proposto",
+    "autoria": "Guardline",
+    "descricao": "Inventário das strings textuais visíveis ao parceiro e ao cliente final no fluxo whitelabel. Strings regulatórias sensíveis que exigem anti tipping-off estão parcialmente aqui (genéricas) e detalhadas em matriz_anti_tipping_off.md (específicas por classe de bloqueio).",
+    "convencao_id": "PAR-COPY-<CTX>-<NN>, onde <CTX> é vocabulário controlado definido em MANIFESTO §III.3 (ENT, KYC, FOR, MOT, MES, PEN, REK, ENC, ERR, BLOC) e <NN> é sequencial por contexto.",
+    "schema_entrada": {
+      "contexto": "Código do contexto, espelha o segmento <CTX> do ID.",
+      "gatilho": "Quando ou onde a string é exibida.",
+      "audiencia": "parceiro | cliente | ambos",
+      "pt_br": "Texto em português do Brasil.",
+      "en_us": "Texto em inglês americano. Vazio quando não traduzido.",
+      "es": "Texto em espanhol. Vazio quando não traduzido.",
+      "sensibilidade": "Opcional. anti_tipping_off | regulatorio quando aplicável.",
+      "observacoes": "Notas ao tradutor e ao revisor. Pode incluir placeholders e regras de variação."
+    }
+  },
+  "_history": [
+    {
+      "versao": "0.1",
+      "data": "2026-04-17",
+      "autor": "Guardline",
+      "alteracoes": "Versão inicial. 51 strings extraídas do DRF do canal Parceiro e organizadas por contexto (13 ENT, 10 KYC, 13 FOR, 2 MOT, 1 MES, 6 PEN, 3 REK, 3 BLOC). pt-BR preenchido. en-US e es reservados para preenchimento posterior."
+    }
+  ],
+  "strings": {
+    "PAR-COPY-ENT-01": {
+      "contexto": "ENT",
+      "gatilho": "Saudação no painel do parceiro ao fazer login",
+      "audiencia": "parceiro",
+      "pt_br": "Bom dia, [Nome]",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Saudação dinâmica conforme hora local: Bom dia (até 12h), Boa tarde (12h-18h), Boa noite (após 18h). [Nome] é o primeiro nome do parceiro autenticado no Portal Travelex."
+    },
+    "PAR-COPY-ENT-02": {
+      "contexto": "ENT",
+      "gatilho": "Título da seção de cadastros recentes no painel",
+      "audiencia": "parceiro",
+      "pt_br": "Últimos cadastros",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Exibida acima da lista dos três cadastros mais recentes do parceiro."
+    },
+    "PAR-COPY-ENT-03": {
+      "contexto": "ENT",
+      "gatilho": "Título do card de ação Novo Cadastro no painel",
+      "audiencia": "parceiro",
+      "pt_br": "Novo Cadastro",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-ENT-04": {
+      "contexto": "ENT",
+      "gatilho": "Subtexto do card Novo Cadastro",
+      "audiencia": "parceiro",
+      "pt_br": "Cadastrar um novo cliente para operação de câmbio",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-ENT-05": {
+      "contexto": "ENT",
+      "gatilho": "Título do card de ação Atualização Cadastral",
+      "audiencia": "parceiro",
+      "pt_br": "Atualização Cadastral",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-ENT-06": {
+      "contexto": "ENT",
+      "gatilho": "Subtexto do card Atualização Cadastral",
+      "audiencia": "parceiro",
+      "pt_br": "Atualizar dados ou documentos de um cliente existente",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-ENT-07": {
+      "contexto": "ENT",
+      "gatilho": "Opção 1 no modal de seleção de modo de cadastro",
+      "audiencia": "parceiro",
+      "pt_br": "Envie um link direto ao cliente",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Opção para envio de link whitelabel ao cliente final."
+    },
+    "PAR-COPY-ENT-08": {
+      "contexto": "ENT",
+      "gatilho": "Descrição da opção Envie um link direto ao cliente",
+      "audiencia": "parceiro",
+      "pt_br": "Link whitelabel com identidade visual Travelex. Cliente preenche tudo sozinho, incluindo biometria. Envio por e-mail, SMS ou link copiável.",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Explicita que a identidade visual do link é Travelex, não do parceiro, e que biometria é obrigatória no fluxo whitelabel."
+    },
+    "PAR-COPY-ENT-09": {
+      "contexto": "ENT",
+      "gatilho": "Opção 2 no modal de seleção de modo de cadastro",
+      "audiencia": "parceiro",
+      "pt_br": "Irei fazer o cadastro pelo cliente",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Opção iframe embedado no Portal; parceiro preenche no lugar do cliente."
+    },
+    "PAR-COPY-ENT-10": {
+      "contexto": "ENT",
+      "gatilho": "Descrição da opção Irei fazer o cadastro pelo cliente",
+      "audiencia": "parceiro",
+      "pt_br": "Parceiro preenche no portal. Sem biometria.",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Explicita que não há biometria neste modo."
+    },
+    "PAR-COPY-ENT-11": {
+      "contexto": "ENT",
+      "gatilho": "Confirmação após envio de link whitelabel",
+      "audiencia": "parceiro",
+      "pt_br": "Link enviado com sucesso para [destino]",
+      "en_us": "",
+      "es": "",
+      "observacoes": "[destino] = e-mail ou telefone do cliente, conforme meio de envio escolhido."
+    },
+    "PAR-COPY-ENT-12": {
+      "contexto": "ENT",
+      "gatilho": "Badge de status no painel quando link whitelabel foi enviado e cliente ainda não acessou",
+      "audiencia": "parceiro",
+      "pt_br": "Aguardando cliente",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-ENT-13": {
+      "contexto": "ENT",
+      "gatilho": "Badge de status no painel quando link whitelabel expirou sem acesso do cliente",
+      "audiencia": "parceiro",
+      "pt_br": "Link expirado",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-KYC-01": {
+      "contexto": "KYC",
+      "gatilho": "Título da tela de entrada de documento no iframe",
+      "audiencia": "ambos",
+      "pt_br": "Informe o documento do cliente",
+      "en_us": "",
+      "es": "",
+      "observacoes": "No modo whitelabel, a audiência é o próprio cliente; ajustar para Informe seu documento."
+    },
+    "PAR-COPY-KYC-02": {
+      "contexto": "KYC",
+      "gatilho": "Subtítulo da tela de entrada de documento",
+      "audiencia": "ambos",
+      "pt_br": "Digite o CPF ou CNPJ para iniciar a verificação",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-KYC-03": {
+      "contexto": "KYC",
+      "gatilho": "Badge dinâmico ao lado do campo quando documento é CPF",
+      "audiencia": "ambos",
+      "pt_br": "CPF",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-KYC-04": {
+      "contexto": "KYC",
+      "gatilho": "Badge dinâmico ao lado do campo quando documento é CNPJ",
+      "audiencia": "ambos",
+      "pt_br": "CNPJ",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-KYC-05": {
+      "contexto": "KYC",
+      "gatilho": "Mensagem de erro quando o documento digitado tem dígito verificador inválido",
+      "audiencia": "ambos",
+      "pt_br": "Documento inválido. Verifique os caracteres digitados.",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Exibida em vermelho com borda no campo."
+    },
+    "PAR-COPY-KYC-06": {
+      "contexto": "KYC",
+      "gatilho": "Indicador de carregamento durante consultas bloqueantes do Step 2",
+      "audiencia": "ambos",
+      "pt_br": "Verificando...",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Acompanha spinner. Exibida por até 30 segundos antes de timeout."
+    },
+    "PAR-COPY-KYC-07": {
+      "contexto": "KYC",
+      "gatilho": "Subtexto durante Verificando...",
+      "audiencia": "ambos",
+      "pt_br": "Isso pode levar alguns segundos",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-KYC-08": {
+      "contexto": "KYC",
+      "gatilho": "Botão primário para iniciar verificação do documento",
+      "audiencia": "ambos",
+      "pt_br": "Verificar",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Desabilitado até que o documento digitado passe na validação de dígito verificador."
+    },
+    "PAR-COPY-KYC-09": {
+      "contexto": "KYC",
+      "gatilho": "Botão de retorno após bloqueio no Step 2",
+      "audiencia": "ambos",
+      "pt_br": "Voltar ao painel",
+      "en_us": "",
+      "es": "",
+      "observacoes": "No fluxo whitelabel, a tela de bloqueio pode não ter painel de destino; avaliar substituição por Sair ou Fechar."
+    },
+    "PAR-COPY-KYC-10": {
+      "contexto": "KYC",
+      "gatilho": "Botão primário ao passar pelo Step 2 com sucesso",
+      "audiencia": "ambos",
+      "pt_br": "Continuar cadastro",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-FOR-01": {
+      "contexto": "FOR",
+      "gatilho": "Título da tela de dados PF",
+      "audiencia": "ambos",
+      "pt_br": "Dados da Pessoa Física",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-FOR-02": {
+      "contexto": "FOR",
+      "gatilho": "Título da tela de dados PJ",
+      "audiencia": "ambos",
+      "pt_br": "Dados da Pessoa Jurídica",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-FOR-03": {
+      "contexto": "FOR",
+      "gatilho": "Título da tela de representantes legais (PJ)",
+      "audiencia": "ambos",
+      "pt_br": "Representantes Legais",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-FOR-04": {
+      "contexto": "FOR",
+      "gatilho": "Título da tela de UBO (Ultimate Beneficial Owner)",
+      "audiencia": "ambos",
+      "pt_br": "Beneficiário Final (UBO)",
+      "en_us": "",
+      "es": "",
+      "observacoes": "UBO = Ultimate Beneficial Owner. Avaliar com a Travelex se prefere Beneficiário Final apenas, sem a sigla em inglês."
+    },
+    "PAR-COPY-FOR-05": {
+      "contexto": "FOR",
+      "gatilho": "Título da tela de endereço e contato",
+      "audiencia": "ambos",
+      "pt_br": "Endereço e Contato",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-FOR-06": {
+      "contexto": "FOR",
+      "gatilho": "Título da tela de complementos e dados operacionais",
+      "audiencia": "ambos",
+      "pt_br": "Dados Operacionais",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Inclui dados bancários, propósito cambial, volume estimado, moedas de interesse."
+    },
+    "PAR-COPY-FOR-07": {
+      "contexto": "FOR",
+      "gatilho": "Título da tela de upload de documentos",
+      "audiencia": "ambos",
+      "pt_br": "Upload de Documentos",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-FOR-08": {
+      "contexto": "FOR",
+      "gatilho": "Título da tela de formulários regulatórios",
+      "audiencia": "ambos",
+      "pt_br": "Formulários Regulatórios",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Inclui FATCA/CRS, KYC, GGIR conforme segmento."
+    },
+    "PAR-COPY-FOR-09": {
+      "contexto": "FOR",
+      "gatilho": "Checkbox de opt-in na tela de revisão final",
+      "audiencia": "ambos",
+      "sensibilidade": "regulatorio",
+      "pt_br": "Declaro que as informações prestadas são verdadeiras e completas.",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Texto do opt-in com timestamp, hash, IP e geolocalização registrados conforme DRNF LGP-BSL-005. Alterações carecem de revisão Legal."
+    },
+    "PAR-COPY-FOR-10": {
+      "contexto": "FOR",
+      "gatilho": "Botão primário para confirmar e assinar digitalmente",
+      "audiencia": "ambos",
+      "pt_br": "Confirmar e Assinar Digitalmente",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-FOR-11": {
+      "contexto": "FOR",
+      "gatilho": "Título da tela de revisão final",
+      "audiencia": "ambos",
+      "pt_br": "Revisão Final",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-FOR-12": {
+      "contexto": "FOR",
+      "gatilho": "Botão secundário para editar uma seção na revisão final",
+      "audiencia": "ambos",
+      "pt_br": "Editar",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Exibido em cada seção recolhida na revisão final."
+    },
+    "PAR-COPY-FOR-13": {
+      "contexto": "FOR",
+      "gatilho": "Botão primário para enviar o cadastro ao motor",
+      "audiencia": "ambos",
+      "pt_br": "Submeter Cadastro",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-MOT-01": {
+      "contexto": "MOT",
+      "gatilho": "Badge de status no painel quando caso foi aprovado (ALLOW pelo motor ou aprovação da mesa)",
+      "audiencia": "parceiro",
+      "pt_br": "Aprovado",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Mapeia para event case_decision status APPROVED conforme IDD INT-WHK-004."
+    },
+    "PAR-COPY-MOT-02": {
+      "contexto": "MOT",
+      "gatilho": "Badge de status no painel quando caso foi reprovado (BLOCK pelo motor ou negação da mesa)",
+      "audiencia": "parceiro",
+      "sensibilidade": "anti_tipping_off",
+      "pt_br": "Não Autorizado",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Mapeia para event case_decision status NOT_AUTHORIZED. Nunca usar Rejeitado ou Reprovado em comunicação externa."
+    },
+    "PAR-COPY-MES-01": {
+      "contexto": "MES",
+      "gatilho": "Badge de status no painel quando caso está em revisão na mesa",
+      "audiencia": "parceiro",
+      "pt_br": "Em Análise",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Mapeia para status IN_REVIEW na API interna. Nunca usar Em Revisão ou Review em comunicação externa."
+    },
+    "PAR-COPY-PEN-01": {
+      "contexto": "PEN",
+      "gatilho": "Badge de status no painel quando caso tem pendência aberta",
+      "audiencia": "parceiro",
+      "pt_br": "Pendenciado",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Badge com animação de pulsação suave para chamar atenção (conforme DRF RN02 Step 1)."
+    },
+    "PAR-COPY-PEN-02": {
+      "contexto": "PEN",
+      "gatilho": "Template de pendência, categoria Documento ilegível",
+      "audiencia": "parceiro",
+      "pt_br": "Documento de identidade ilegível, reenviar com melhor qualidade",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Template selecionável pelo analista de mesa ao criar pendência. Exibido ao parceiro na descrição da pendência."
+    },
+    "PAR-COPY-PEN-03": {
+      "contexto": "PEN",
+      "gatilho": "Template de pendência, categoria Comprovante vencido",
+      "audiencia": "parceiro",
+      "pt_br": "Comprovante de endereço vencido, enviar documento com menos de 90 dias",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Valor de 90 dias corresponde à regra DRF Step 3."
+    },
+    "PAR-COPY-PEN-04": {
+      "contexto": "PEN",
+      "gatilho": "Template de pendência, categoria Contrato social com alteração pendente",
+      "audiencia": "parceiro",
+      "pt_br": "Contrato social com alteração pendente, enviar última alteração consolidada",
+      "en_us": "",
+      "es": "",
+      "observacoes": ""
+    },
+    "PAR-COPY-PEN-05": {
+      "contexto": "PEN",
+      "gatilho": "Rótulo de classificação de pendência (DOCUMENTO, INFORMAÇÃO, ESCLARECIMENTO)",
+      "audiencia": "parceiro",
+      "pt_br": "Tipo de pendência: [categoria]",
+      "en_us": "",
+      "es": "",
+      "observacoes": "[categoria] = Documento | Informação | Esclarecimento."
+    },
+    "PAR-COPY-PEN-06": {
+      "contexto": "PEN",
+      "gatilho": "Botão primário para enviar resposta à pendência pelo portal",
+      "audiencia": "parceiro",
+      "pt_br": "Enviar resposta",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Dispara chamada à API RF-PTL-005."
+    },
+    "PAR-COPY-REK-01": {
+      "contexto": "REK",
+      "gatilho": "Badge de alerta no painel quando cadastro está próximo do vencimento de Re-KYC",
+      "audiencia": "parceiro",
+      "pt_br": "Próximo do vencimento",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Disparo: 90 dias antes (baixo risco), 60 dias antes (médio risco), 30 dias antes (alto risco)."
+    },
+    "PAR-COPY-REK-02": {
+      "contexto": "REK",
+      "gatilho": "Badge de alerta no painel quando cadastro venceu o prazo de Re-KYC",
+      "audiencia": "parceiro",
+      "pt_br": "Vencido",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Bloqueio efetivo da conta depende de aprovação da Diretoria Travelex (DRF Step 8 RN21)."
+    },
+    "PAR-COPY-REK-03": {
+      "contexto": "REK",
+      "gatilho": "Botão primário no caso com alerta de Re-KYC",
+      "audiencia": "parceiro",
+      "pt_br": "Iniciar atualização",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Abre iframe em modo UPDATE com dados pré-preenchidos (actionType UPDATE)."
+    },
+    "PAR-COPY-BLOC-01": {
+      "contexto": "BLOC",
+      "gatilho": "Mensagem genérica exibida ao cliente ou parceiro quando caso é bloqueado no Step 2 por qualquer verificação bloqueante",
+      "audiencia": "ambos",
+      "sensibilidade": "anti_tipping_off",
+      "pt_br": "Não foi possível prosseguir com o cadastro neste momento.",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Texto deliberadamente genérico. Em nenhum cenário de bloqueio o motivo real pode ser revelado (exigência regulatória anti tipping-off). Mensagens específicas por classe de bloqueio vivem em matriz_anti_tipping_off.md, não aqui."
+    },
+    "PAR-COPY-BLOC-02": {
+      "contexto": "BLOC",
+      "gatilho": "Submensagem padrão após o texto principal de bloqueio ao parceiro",
+      "audiencia": "parceiro",
+      "sensibilidade": "anti_tipping_off",
+      "pt_br": "Entre em contato com seu gestor comercial para mais informações.",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Versão para parceiro. Encaminha ao comercial Travelex que opera a conta do parceiro."
+    },
+    "PAR-COPY-BLOC-03": {
+      "contexto": "BLOC",
+      "gatilho": "Submensagem padrão após o texto principal de bloqueio ao cliente em fluxo whitelabel",
+      "audiencia": "cliente",
+      "sensibilidade": "anti_tipping_off",
+      "pt_br": "Entre em contato com o estabelecimento onde você iniciou o cadastro.",
+      "en_us": "",
+      "es": "",
+      "observacoes": "Versão para cliente em whitelabel. Encaminha ao parceiro que originou o link. Evita nomear Travelex ou parceiro específico para não quebrar whitelabel."
+    }
+  }
+}

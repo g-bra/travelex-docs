@@ -6,7 +6,7 @@ Questões abertas que dependem de dados, experiência operacional ou decisão es
 
 | Campo | Valor |
 |---|---|
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 2026-04-17 |
 | Status | Em elaboração |
 | Autoria | Guardline |
@@ -15,6 +15,7 @@ Questões abertas que dependem de dados, experiência operacional ou decisão es
 
 | Versão | Data | Autor | Alterações |
 |---|---|---|---|
+| 0.2 | 2026-04-17 | Guardline | Inclusão de `IDD-EPT-TVX-OPEN-003`: necessidade real de exposição da API OPERTVX-1761 (validação de parceiros e comerciais) versus resolução interna pela Travelex. |
 | 0.1 | 2026-04-17 | Guardline | Versão inicial. Consolidação do antigo DRNF Anexo J (0.2) com 17 incertezas técnicas, 3 de metaprocesso e 1 (J-21) sobre escopo operacional do Representante legal do menor. Inclusão, sob seção IDD, do item IDD-CTX-OPEN-005 (gateway de webhook) e da referência cruzada `IDD-CNL-OPEN-002`. |
 
 ## DRNF
@@ -60,6 +61,7 @@ Itens originados no IDD de natureza incerteza. Os itens `IDD-CTX-OPEN-005` e `ID
 |---|---|---|---|---|
 | IDD-CTX-OPEN-005 | IDD §2.1 | Gateway único versus múltiplos endpoints de webhook na Travelex (a Travelex expõe uma URL que recebe todos os eventos ou uma URL por tipo de evento). | Nenhuma proposta estrutural adotada; aguardar arquitetura da Travelex. | Decisão arquitetural Travelex. |
 | IDD-CNL-OPEN-002 | IDD §3 | Mesmo assunto de `IDD-CTX-OPEN-005`. Mantido para rastreabilidade de origem. | Ver `IDD-CTX-OPEN-005`. | Ver `IDD-CTX-OPEN-005`. |
+| IDD-EPT-TVX-OPEN-003 | IDD §5 (EP-TVX-017, OPERTVX-1761) | Real necessidade de expor a API de validação de parceiros e comerciais como endpoint consumido pela Guardline. A validação e a recuperação do portfólio do Comercial podem ser resolvidas internamente no lado Travelex (provisionamento bootstrap no CMP, push sob mudança, sincronização periódica ou persistência compartilhada), eliminando o endpoint síncrono. A decisão é arquitetural interna à Travelex e afeta diretamente o estado de EP-TVX-017, hoje Proposto com SLA P95 inferior a 2 segundos declarado no ticket. | Guardline apresenta os padrões de integração possíveis (API síncrona, bootstrap, push, sincronização) e acompanha a escolha. Nenhum bloqueio de implementação enquanto a arquitetura não é confirmada. | Decisão arquitetural interna Travelex. Formalização em adendo ou na própria evolução de OPERTVX-1761. |
 
 ## Acompanhamento
 

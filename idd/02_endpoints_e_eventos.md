@@ -7,7 +7,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versão | 0.2 |
+| Versão | 0.4 |
 | Data | 2026-04-17 |
 | Status | Em elaboração |
 | Autoria | Guardline |
@@ -16,6 +16,8 @@
 
 | Versão | Data | Autor | Alterações |
 |---|---|---|---|
+| 0.4 | 2026-04-17 | Guardline | Inclusão de `EP-GL-010`, `EP-GL-011` e `EP-GL-012` (endpoints consumidos pelo Portal do Parceiro, equivalentes a `RF-PTL-002`, `RF-PTL-003` e `RF-PTL-005`). Nova §6.4 mapeando `RF-PTL-004` e `RF-PTL-006` aos webhooks canônicos `WH-005`, `WH-007` e `WH-008` no canal Parceiro. |
+| 0.3 | 2026-04-17 | Guardline | Atualização da coluna Estado de EP-TVX-017 (OPERTVX-1761) na tabela §5.1 para sinalizar que a existência da API está sob revisão arquitetural Travelex. Referência à nova incerteza `IDD-EPT-TVX-OPEN-003` em `registros/incertezas.md`. |
 | 0.2 | 2026-04-17 | Guardline | Centralização de pendências e aprofundamentos em `registros/`. Tabelas "Pontos de detalhamento" em §4.3, §5.4, §6.3, §7.3 e §8.3 substituídas por ponteiros. Atualização da tabela §5.1 (EP-TVX-020 Raiz CNPJ após decisão D-004) e §8.1 (BUR-001 BC Protege+ após D-002, BUR-002 Receita Federal após D-003). |
 | 0.1 | 2026-04-17 | Guardline | Versão inicial. |
 
@@ -40,11 +42,15 @@ A especificação OpenAPI oficial da Guardline é a referência canônica de sin
 | EP-GL-007 | POST | `/api/v1/onboarding/notifications/{delivery_id}/ack` | Confirmação explícita de recebimento de notificação. Idempotente. | Idempotente por `delivery_id` | Em Revisão |
 | EP-GL-008 | POST | `/api/v1/lgpd/requests` | Abrir solicitação do titular nos termos do art. 18 da LGPD: confirmação, acesso, correção, anonimização, bloqueio, eliminação, portabilidade, revogação de consentimento. | Aceita `Idempotency-Key` (`LGP-DIR-007`) | Em Revisão (detalhamento operacional em adendo) |
 | EP-GL-009 | GET | `/api/v1/lgpd/requests/{request_id}` | Consultar estado de solicitação LGPD. | N/A (leitura) | Em Revisão |
+| EP-GL-010 | POST | `/api/v1/partners/{partner_id}/whitelabel-links` | Gerar link whitelabel (RF-PTL-002) para envio ao cliente final. Recebe método de envio (e-mail, SMS, copiar) e destinatário. Retorna token, URL, validade. Exclusivo do canal Parceiro. | Aceita `Idempotency-Key` | Em Revisão |
+| EP-GL-011 | GET | `/api/v1/partners/{partner_id}/cases` | Listagem de casos filtrada obrigatoriamente por `partner_id` (RF-PTL-003). Implementa a segregação por carteira declarada em `SEG-SEG-001`. Usado pelo Portal do Parceiro no painel e na busca para atualização cadastral. | N/A (leitura) | Em Revisão |
+| EP-GL-012 | POST | `/api/v1/cases/{case_id}/pendencies/{pendency_id}/responses` | Resposta a pendência criada pela mesa (RF-PTL-005). Recebe texto e anexos opcionais. Retorna ack e `delivery_id`. Disponível aos três canais; o Parceiro consome via Portal. | Aceita `Idempotency-Key` | Em Revisão |
 
 Notas:
 
 - Os endpoints `EP-GL-001` a `EP-GL-007` estão em uso no contrato vigente da Guardline. Iniciam neste IDD em Em Revisão por serem de origem Guardline, conforme `§1.4.3` do Arquivo 1.
 - Os endpoints LGPD (`EP-GL-008` e `EP-GL-009`) têm obrigações estabelecidas no DRNF §4.5 (`LGP-DIR-001` a `LGP-DIR-008`), com detalhamento de payload e fluxo operacional pendente de formalização em adendo. Iniciam em Em Revisão por origem Guardline.
+- Os endpoints `EP-GL-010` a `EP-GL-012` são consumidos pelo Portal do Parceiro (canal Parceiro) conforme `RF-PTL-002`, `RF-PTL-003` e `RF-PTL-005`. Segregação por carteira em `EP-GL-011` é requisito normativo do DRNF `SEG-SEG-001`.
 - Outros endpoints podem existir em áreas administrativas da Guardline (gestão de chaves, configuração). Este IDD inclui apenas os endpoints consumidos pela Travelex em fluxos integrativos.
 
 ### 4.2 Propriedades transversais
@@ -87,7 +93,7 @@ Endpoints da API Travelex consumidos pela Guardline. O inventário reflete o que
 | EP-TVX-014 | SAGA/GDAE | Cálculo de VDO para cliente não VOSTRO | POST ou consulta | sem ticket no lote | DRF Step 5 | Proposto; contrato pendente |
 | EP-TVX-015 | NAT | Procedimento para abertura de conta ADM | procedimento TI (pode ser síncrono ou operacional) | sem ticket no lote | DRF Step 5 (ADM) | Proposto; natureza e contrato pendentes |
 | EP-TVX-016 | BC Protege+ via Travelex JD | Consulta bloqueante de restrição de abertura de conta | SOAP ou REST, ainda não formalizado | OPERTVX-1765 | DRF Step 2, DRNF Anexo I-02 | Proposto; rota exata em discussão |
-| EP-TVX-017 | Validação de parceiros e comerciais | Consulta de dados do parceiro e lista de comerciais vinculados | GET | OPERTVX-1761 | DRF Comercial Step 1 | Proposto; SLA P95 inferior a 2 segundos declarado no ticket |
+| EP-TVX-017 | Validação de parceiros e comerciais | Consulta de dados do parceiro e lista de comerciais vinculados | GET | OPERTVX-1761 | DRF Comercial Step 1 | Proposto; existência da API sob revisão arquitetural Travelex (`registros/incertezas.md` IDD-EPT-TVX-OPEN-003); SLA P95 inferior a 2 segundos declarado no ticket |
 | EP-TVX-018 | CEP e validação de endereço | Consulta de CEP com retorno de logradouro, bairro, município, UF e classificação interna de risco | GET | OPERTVX-1763 | DRF Step 3 | Proposto; escolha entre ViaCEP e Correios pendente |
 | EP-TVX-019 | Armazenamento de documentos | Upload de documento com OCR e retorno de ID ou URL segura | POST multipart | OPERTVX-1764 | DRF Step 3 | Proposto |
 | EP-TVX-020 | Raiz CNPJ | Verificação filial versus matriz pelos primeiros 8 dígitos do CNPJ, por consulta ao SOCC | Endpoint Travelex a formalizar, responsabilidade decidida em `registros/decisoes.md` D-004 | sem story Jira (criação pendente) | DRF Step 2, `registros/pendencias.md` H-13 | Proposto |
@@ -159,6 +165,15 @@ Todos os webhooks observam, sem exceção:
 ### 6.3 Pontos de detalhamento
 
 Itens em aberto originados neste capítulo estão em [`registros/`](../registros/): `IDD-EVT-OPEN-001` e `IDD-EVT-OPEN-003` em `aprofundamentos.md`; `IDD-EVT-OPEN-002`, `IDD-EVT-OPEN-004` e `IDD-EVT-OPEN-005` em `pendencias.md`.
+
+### 6.4 Mapeamento canal Parceiro
+
+No canal Parceiro, referências comumente usadas no DRF do canal mapeiam-se aos webhooks canônicos acima:
+
+- `RF-PTL-004` é a manifestação de `WH-005` (`onboarding.pending`) no canal Parceiro. O destino do webhook é o Portal do Parceiro (operado pela Travelex) e o campo `secure_link_url` aparece apenas em B2C; no canal Parceiro a resposta é submetida diretamente via `EP-GL-012`.
+- `RF-PTL-006` cobre `WH-007` (`onboarding.rekyc_reminder`) e `WH-008` (`onboarding.rekyc_expired`) no canal Parceiro, recebidos pelo Portal para exibição de alertas e disparo de início de atualização cadastral pelo parceiro.
+
+Ambas as referências mantêm as propriedades transversais de §6.2 (mTLS, HMAC, at-least-once, retries).
 
 ---
 
