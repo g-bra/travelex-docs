@@ -81,7 +81,6 @@ Templates de notificação de encerramento|DRF Encerramento, histórias `OPERTVX
 Gestão do portal do parceiro|DRF Parceiro|scope creep parcial|Travelex é dona do portal, mas algumas telas e estados descritos no DRF pertencem mais à camada iframe (Guardline); separar o que é responsabilidade de cada lado.
 Classificação de risco por CEP (Listas 1/2/3)|OPERTVX-1763|scope creep|Confirmado como parte do ESC-CREEP-002. Monitorar se o conceito "Listas 1/2/3" aparece em outros tickets.
 Documentoscopia no upload|DRF Step 3 e OPERTVX-1764|scope creep|Documentoscopia é responsabilidade Guardline; verificar se o ticket referencia como responsabilidade Travelex.
-Kevin IA, narrativa na mesa|DRF Step 6|—|Confirmar que Travelex entende que é componente Guardline, não Travelex.
 Dossiê PDF de encerramento e reativação|DRF Encerramento|scope gap potencial|Quem gera, em que formato, e quem armazena após encerramento? Pode haver lacuna.
 
 ## Procedimento de resolução

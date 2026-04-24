@@ -2,6 +2,8 @@
 
 Projeto de Onboarding Travelex Bank sobre plataforma Guardline.
 
+Estado atual da coleção: corpo (seções 1 a 11) e anexos A-G, L em versão 0.2 (Proposto); anexos H-K migrados para `registros/` em versão 0.3/0.4 (redirecionamentos estáveis). Snapshot de 2026-04-23, ciclo pré-apresentação bilateral.
+
 ## Corpo
 
 1. [Apresentação](secao_01_apresentacao.md)
@@ -25,12 +27,12 @@ Projeto de Onboarding Travelex Bank sobre plataforma Guardline.
 - [E: Gestão de mudança e release](anexos/anexo_e_gestao_mudanca_release.md)
 - [F: Ambiente do cliente](anexos/anexo_f_ambiente_cliente.md)
 - [G: Incidente](anexos/anexo_g_incidente.md)
-- [H: Pendências a alinhar com Travelex](anexos/anexo_h_pendencias_travelex.md)
-- [I: Contradições e inconsistências encontradas](anexos/anexo_i_contradicoes_drf_rnf.md)
-- [J: Incertezas abertas](anexos/anexo_j_incertezas_abertas.md)
-- [K: Aprofundamentos futuros](anexos/anexo_k_aprofundamentos_futuros.md)
+- [H: Pendências a alinhar com Travelex](anexos/anexo_h_pendencias_travelex.md) (migrado, redirecionamento)
+- [I: Contradições e inconsistências encontradas](anexos/anexo_i_contradicoes_drf_rnf.md) (migrado, redirecionamento)
+- [J: Incertezas abertas](anexos/anexo_j_incertezas_abertas.md) (migrado, redirecionamento)
+- [K: Aprofundamentos futuros](anexos/anexo_k_aprofundamentos_futuros.md) (migrado, redirecionamento)
 - [L: Cumprimento regulatório](anexos/anexo_l_cumprimento_regulatorio.md)
 
 ## Leitura recomendada
 
-Primeira passada: Seção 1 (Apresentação) para entender escopo, convenções e fora de escopo. Depois o corpo na ordem natural 2 a 10, que vai do contexto arquitetural aos controles transversais. A Seção 11 agrupa requisitos específicos por canal (Parceiro populado na versão 0.1; B2C e Comercial reservados para iteração futura) e é lida após a 10. Os anexos A a G podem ser lidos por demanda. Os anexos H, I, J são de acompanhamento vivo e devem ser revisados a cada ciclo com a Travelex. L é o mapa regulatório, útil em auditoria.
+Primeira passada: Seção 1 (Apresentação) para entender escopo, convenções e fora de escopo. Depois o corpo na ordem natural 2 a 10, que vai do contexto arquitetural aos controles transversais. A Seção 11 agrupa requisitos específicos por canal (Parceiro populado na versão 0.2; B2C e Comercial reservados para iteração futura) e é lida após a 10. Os anexos A a G podem ser lidos por demanda. Os anexos H, I, J, K são redirecionamentos para `registros/` e são consultados lá diretamente. L é o mapa regulatório, útil em auditoria.

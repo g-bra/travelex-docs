@@ -37,7 +37,7 @@ Capacidades nativas da plataforma de onboarding Guardline, disponíveis a qualqu
 
 - Embed como iframe em portal do cliente, com permissões de câmera, sensores de orientação e CSP configurável por origem.
 - Sessão de 24 horas com auto-save contínuo a cada alteração de campo e timeout de inatividade de 15 minutos.
-- TLS 1.2 ou superior obrigatório; mTLS para comunicação backend-to-backend, conforme DRNF `SEG-MTLS-*`.
+- TLS 1.3 ou superior obrigatório conforme `SEG-TLS-001`; mTLS para comunicação backend-to-backend, conforme DRNF `SEG-MTLS-*`.
 - Device posture: bloqueio ativo de root, jailbreak, emuladores, câmeras virtuais e navegadores privados, conforme DRNF `SEG-DVC-*`.
 - Cookies first-party via CNAME opcional, eliminando restrições de ITP e ETP em Safari e Firefox.
 

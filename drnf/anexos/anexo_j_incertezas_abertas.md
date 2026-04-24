@@ -1,26 +1,24 @@
 # DRNF, Anexo J: Incertezas abertas
 
-**Documento de Requisitos Não Funcionais**
-**Projeto de Onboarding Travelex Bank sobre plataforma Guardline**
+Documento de Requisitos Não Funcionais. Projeto de Onboarding Travelex Bank sobre plataforma Guardline.
 
 ## Controle do documento
 
-| Campo | Valor |
-|---|---|
-| Versão | 0.3 |
-| Data | 2026-04-17 |
-| Status | Migrado para registro central |
-| Autoria | Guardline |
+Campo|Valor
+---|---
+Versão|0.4
+Data|2026-04-23
+Status|Migrado para registro central
+Autoria|Guardline
 
 ## Histórico de alterações
 
-| Versão | Data | Autor | Alterações |
-|---|---|---|---|
-| 0.3 | 2026-04-17 | Guardline | Conteúdo migrado para `registros/incertezas.md`. |
-| 0.2 | 2026-04-17 | Guardline | Inclusão de J-21. |
-| 0.1 | 2026-04-15 | Guardline | Versão inicial com 20 incertezas. |
-
----
+Versão|Data|Autor|Alterações
+---|---|---|---
+0.4|2026-04-23|Guardline|Padronização de metadata.
+0.3|2026-04-17|Guardline|Conteúdo migrado para `registros/incertezas.md`.
+0.2|2026-04-17|Guardline|Inclusão de J-21.
+0.1|2026-04-15|Guardline|Versão inicial com 20 incertezas.
 
 ## Anexo J. Incertezas abertas
 

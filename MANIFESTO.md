@@ -8,8 +8,8 @@ Este manifesto é o controle central do repositório. Define o mapa de artefatos
 
 Campo|Valor
 ---|---
-Versão|0.1
-Data|2026-04-17
+Versão|0.2
+Data|2026-04-23
 Status|Proposto
 Autoria|Guardline
 
@@ -17,6 +17,7 @@ Autoria|Guardline
 
 Versão|Data|Autor|Alterações
 ---|---|---|---
+0.2|2026-04-23|Guardline|Incorporação no catálogo §III.1 dos prefixos introduzidos pela DRNF Seção 11 (SEG-SEG, SEG-WHL, AUD-PAR, INT-PTL, DEP-PTL, LGP-PAR). Atualização de §VII para refletir bump geral do DRNF a 0.2 e consolidação pós-revisão.
 0.1|2026-04-17|Guardline|Versão inicial. Define mapa, catálogo, template de canal, convenções (ID, versionamento, aplicabilidade), cross-references, maturidade e governança.
 
 ## Parte I. Mapa do projeto
@@ -68,39 +69,41 @@ Registros cruzam todos os eixos (pendência pode ser sobre DRF, DRNF, IDD ou can
 
 Arquivo|Natureza|Dono primário|Revisores|Estado|Versão
 ---|---|---|---|---|---
-`MANIFESTO.md`|Meta|Guardline|Travelex Produto, Engenharia|Proposto|0.1
-`README.md`|Meta|Guardline|—|A atualizar|—
-`drnf/secao_01_apresentacao.md` ... `secao_10_governanca_configuracao_motor.md`|Não funcional|Guardline|Travelex Compliance, Segurança|Em elaboração|0.1
-`drnf/secao_11_canais.md`|Não funcional, canal|Guardline|Travelex Compliance, Produto|Proposto|0.1
-`drnf/anexos/anexo_a_*.md` ... `anexo_l_*.md`|Não funcional, suporte|Guardline|Travelex Compliance|Em elaboração|0.1 a 0.3
-`idd/01_contexto_e_canais.md`|Integração|Guardline|Travelex Engenharia|Em elaboração|0.5
-`idd/02_endpoints_e_eventos.md`|Integração|Guardline|Travelex Engenharia|Em elaboração|0.4
-`idd/03_sequencias_orquestracao_e_erros.md`|Integração|Guardline|Travelex Engenharia|Em elaboração|0.3
-`idd/04_priorizacao_e_dados.md`|Integração|Guardline|Travelex Engenharia|Em elaboração|0.4
-`registros/README.md`|Meta|Guardline|—|Em elaboração|0.1
-`registros/pendencias.md`|Governança|Guardline|Travelex Produto, Compliance|Em elaboração|0.1
+`MANIFESTO.md`|Meta|Guardline|Travelex Produto, Engenharia|Proposto|0.2
+`README.md`|Meta|Guardline|-|Proposto|-
+`drnf/README.md`|Meta|Guardline|-|Proposto|-
+`drnf/secao_01_apresentacao.md` ... `secao_10_governanca_configuracao_motor.md`|Não funcional|Guardline|Travelex Compliance, Segurança|Proposto|0.2
+`drnf/secao_11_canais.md`|Não funcional, canal|Guardline|Travelex Compliance, Produto|Proposto|0.2
+`drnf/anexos/anexo_a_*.md`, `anexo_b_*.md`, `anexo_c_*.md`, `anexo_d_*.md`, `anexo_e_*.md`, `anexo_f_*.md`, `anexo_g_*.md`, `anexo_l_*.md`|Não funcional, suporte|Guardline|Travelex Compliance|Proposto|0.2
+`drnf/anexos/anexo_h_*.md`, `anexo_i_*.md`, `anexo_j_*.md`|Não funcional, redirecionamento|Guardline|-|Migrado para registro central|0.4
+`drnf/anexos/anexo_k_*.md`|Não funcional, redirecionamento|Guardline|-|Migrado para registro central|0.3
+`idd/01_contexto_e_canais.md`|Integração|Guardline|Travelex Engenharia|Em Revisão|0.5
+`idd/02_endpoints_e_eventos.md`|Integração|Guardline|Travelex Engenharia|Em Revisão|0.4
+`idd/03_sequencias_orquestracao_e_erros.md`|Integração|Guardline|Travelex Engenharia|Em Revisão|0.3
+`idd/04_priorizacao_e_dados.md`|Integração|Guardline|Travelex Engenharia|Em Revisão|0.4
+`drf/README.md`|Meta|Guardline|-|Proposto|-
+`drf/00_apresentacao.md`|Funcional|Guardline|Travelex Produto|Proposto|0.1
+`drf/01_step1_entrada.md`|Funcional|Guardline|Travelex Produto|Proposto|0.1
+`drf/02_step2_kyc_basico.md`|Funcional|Guardline|Travelex Produto, Compliance|Proposto|0.1
+`drf/03_step3_formulario.md`|Funcional|Guardline|Travelex Produto|Proposto|0.1
+`drf/04_step4_motor.md`|Funcional|Guardline|Travelex Compliance, PLD|Proposto|0.1
+`drf/05_step5_pos_decisao.md`|Funcional|Guardline|Travelex Produto, Engenharia|Proposto|0.1
+`drf/06_step6_mesa.md`|Funcional|Guardline|Travelex Compliance, PLD|Proposto|0.1
+`drf/07_step7_pendencias.md`|Funcional|Guardline|Travelex Produto|Proposto|0.1
+`drf/08_step8_rekyc.md`|Funcional|Guardline|Travelex Compliance|Proposto|0.1
+`drf/09_encerramento.md`|Funcional|Guardline|Travelex Compliance, Jurídico|Proposto|0.1
+`design/principios_onp.md`|Referência|Guardline|Travelex Produto|Proposto|0.1
+`tests/*.feature`|Qualidade|Guardline|Guardline QA|Proposto|0.1
+`registros/README.md`|Meta|Guardline|-|Em elaboração|0.1
+`registros/pendencias.md`|Governança|Guardline|Travelex Produto, Compliance|Em elaboração|0.2
 `registros/contradicoes.md`|Governança|Guardline|Travelex Produto|Em elaboração|0.1
 `registros/incertezas.md`|Governança|Guardline|Travelex Produto|Em elaboração|0.2
-`registros/aprofundamentos.md`|Governança|Guardline|Travelex Produto|Em elaboração|0.1
+`registros/aprofundamentos.md`|Governança|Guardline|Travelex Produto|Em elaboração|0.2
 `registros/decisoes.md`|Governança|Guardline|Todos|Em elaboração|0.1
 
 ### II.2. Artefatos globais planejados
 
-Arquivo|Natureza|Dono primário|Revisores|Estado
----|---|---|---|---
-`drf/README.md`|Meta|Guardline|—|Proposto
-`drf/00_apresentacao.md`|Funcional|Guardline|Travelex Produto|Proposto
-`drf/01_step1_entrada.md`|Funcional|Guardline|Travelex Produto|Proposto
-`drf/02_step2_kyc_basico.md`|Funcional|Guardline|Travelex Produto, Compliance|Proposto
-`drf/03_step3_formulario.md`|Funcional|Guardline|Travelex Produto|Proposto
-`drf/04_step4_motor.md`|Funcional|Guardline|Travelex Compliance, PLD|Proposto
-`drf/05_step5_pos_decisao.md`|Funcional|Guardline|Travelex Produto, Engenharia|Proposto
-`drf/06_step6_mesa.md`|Funcional|Guardline|Travelex Compliance, PLD|Proposto
-`drf/07_step7_pendencias.md`|Funcional|Guardline|Travelex Produto|Proposto
-`drf/08_step8_rekyc.md`|Funcional|Guardline|Travelex Compliance|Proposto
-`drf/09_encerramento.md`|Funcional|Guardline|Travelex Compliance, Jurídico|Proposto
-`design/principios_onp.md`|Referência|Guardline|Travelex Produto|Proposto
-`tests/*.feature`|Qualidade|Guardline|Guardline QA|Proposto
+Nesta versão do manifesto, todos os artefatos globais do projeto listados em §II.1 existem em ao menos a versão de rascunho. Novas inclusões futuras (por exemplo, documento de governança de IA, guia de mascaramento de PII em logs, catálogo completo de erros por domínio) entrarão primeiro aqui e migrarão para §II.1 quando produzidas. A lista inicial pode ser consultada em [`registros/aprofundamentos.md`](registros/aprofundamentos.md).
 
 ### II.3. Template de canal (o que cada `canais/<canal>/` DEVE conter)
 
@@ -149,6 +152,12 @@ Prefixo|Artefato|Convenção|Exemplo
 `AUD-*`|DRNF Seção 9 (Auditoria)|`AUD-SUBTEMA-NNN`|`AUD-LOG-004`
 `GOV-*`|DRNF Seção 10 (Governança do motor)|`GOV-SUBTEMA-NNN`|`GOV-APR-005`
 `ARQ-*`|DRNF Seção 2 (Arquitetura)|`ARQ-SUBTEMA-NNN`|`ARQ-TNT-001`
+`SEG-SEG-*`|DRNF Seção 11 (segregação de visibilidade por canal)|`SEG-SEG-NNN`|`SEG-SEG-001`
+`SEG-WHL-*`|DRNF Seção 11 (segurança do link whitelabel, canal Parceiro)|`SEG-WHL-NNN`|`SEG-WHL-002`
+`INT-PTL-*`|DRNF Seção 11 (contrato do Portal do Parceiro com API Guardline)|`INT-PTL-NNN`|`INT-PTL-003`
+`DEP-PTL-*`|DRNF Seção 11 (responsabilidades da Travelex sobre o Portal do Parceiro)|`DEP-PTL-NNN`|`DEP-PTL-002`
+`AUD-PAR-*`|DRNF Seção 11 (auditoria específica do canal Parceiro)|`AUD-PAR-NNN`|`AUD-PAR-001`
+`LGP-PAR-*`|DRNF Seção 11 (LGPD na coleta indireta via whitelabel, canal Parceiro)|`LGP-PAR-NNN`|`LGP-PAR-002`
 `EP-GL-*`|IDD endpoints Guardline|`EP-GL-NNN`|`EP-GL-001`
 `EP-TVX-*`|IDD endpoints Travelex|`EP-TVX-NNN`|`EP-TVX-008`
 `WH-*`|IDD webhooks Guardline → Travelex|`WH-NNN`|`WH-004`
@@ -314,7 +323,7 @@ Eixo|Depende de|Tipo
 `registros/`|Todos os eixos|Cruza tudo
 `canais/<canal>/`|`drf/`, `drnf/`, `idd/` (por aplicabilidade)|Instancia
 `tests/`|`drf/` (por tag)|Verifica
-`design/`|—|Princípios ONP, base para `canais/*/design/`
+`design/`|-|Princípios ONP, base para `canais/*/design/`
 
 ### VI.2. Referência a insumos externos
 
@@ -339,22 +348,24 @@ Item|Arquivos/Eixos afetados
 
 ## Parte VII. Estado de maturidade
 
-Snapshot em 2026-04-17. Atualizar a cada sprint.
+Snapshot em 2026-04-23. Atualizar a cada sprint.
 
 Eixo|Artefato|Versão|Estado|Bloqueios
 ---|---|---|---|---
-Meta|`MANIFESTO.md`|0.1|Proposto|—
-Meta|`README.md`|—|A atualizar|Aguarda aprovação do manifesto
-DRNF|corpo (10 seções)|0.1|Em elaboração|Anexos H/I/J/K dependem de Travelex
-DRNF|anexos A-L|0.1 a 0.3|Em elaboração|Vários itens aguardando Travelex
-IDD|§1 a §4|0.2 a 0.4|Em elaboração|Fluxos canal-específicos a instanciar (S_PAR_*, S_B2C_*, S_COM_*)
-DRF|11 arquivos|—|Planejado|Aguarda Sprint 1
+Meta|`MANIFESTO.md`|0.2|Proposto|-
+Meta|`README.md`|-|A atualizar|Aguarda aprovação do manifesto
+DRNF|corpo (seções 1-11)|0.2|Proposto|Pendências H-30 a H-41 em `registros/pendencias.md` abertas com Travelex
+DRNF|anexos A-G, L|0.2|Proposto|H-38 (L.4) e H-39 (L.6) são bloqueios para homologação
+DRNF|anexos H, I, J|0.4|Migrado para registro central|-
+DRNF|anexo K|0.3|Migrado para registro central|-
+IDD|§1 a §4|0.2 a 0.5|Em Revisão|Fluxos canal-específicos a instanciar (S_B2C_*, S_COM_*)
+DRF|11 arquivos|0.1|Proposto|Revisão bilateral em curso
 Registros|5 arquivos|0.1 a 0.2|Em elaboração|Vivo, revisão mensal
-Canais|`parceiro/`|—|Planejado|Aguarda conclusão do Sprint 0 e Sprint 1
-Canais|`b2c/`|—|Não iniciado|Dependência de produção Parceiro
-Canais|`comercial/`|—|Não iniciado|Dependência de produção Parceiro
-Design|`design/`|—|Planejado|—
-Tests|`tests/`|—|Planejado|Aguarda `drf/`
+Canais|`parceiro/`|0.1|Proposto|Aguarda conclusão do ciclo bilateral
+Canais|`b2c/`|-|Não iniciado|Dependência de produção Parceiro
+Canais|`comercial/`|-|Não iniciado|Dependência de produção Parceiro
+Design|`design/principios_onp.md`|0.1|Proposto|-
+Tests|`tests/*.feature`|0.1|Proposto|Alinhados ao DRF 0.1
 
 ## Parte VIII. Governança
 

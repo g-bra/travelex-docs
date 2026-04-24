@@ -341,7 +341,7 @@ A API Guardline é o ponto de entrada da Travelex na plataforma. Cobre criação
 
 | Propriedade | Valor |
 |---|---|
-| Protocolo | HTTP/1.1 ou HTTP/2 sobre TLS 1.2 ou superior |
+| Protocolo | HTTP/1.1 ou HTTP/2 sobre TLS 1.3 ou superior (`SEG-TLS-001`) |
 | Formato | JSON em `application/json; charset=utf-8` |
 | Versionamento | Caminho versionado `/api/v{N}/` (`INT-API-003`) |
 | Autenticação | API Key no header `X-API-Key` combinada com certificado mTLS (`SEG-AUT-001`, `INT-API-011`) |
@@ -359,7 +359,7 @@ A API Travelex é consumida pela Guardline para interações com os sistemas int
 
 | Propriedade | Valor |
 |---|---|
-| Protocolo | HTTP/1.1 ou HTTP/2 sobre TLS 1.2 ou superior (`DEP-TVX-001`) |
+| Protocolo | HTTP/1.1 ou HTTP/2 sobre TLS 1.3 ou superior (`DEP-TVX-001`, `SEG-TLS-001`) |
 | Formato | JSON em `application/json; charset=utf-8` (`DEP-API-001`) |
 | Versionamento | Caminho versionado (`DEP-API-001`) |
 | Autenticação | mTLS obrigatório (`SEG-MTLS-001`, `DEP-API-006`); camada adicional a acordar em adendo |

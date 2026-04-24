@@ -8,8 +8,8 @@ Seção dedicada aos requisitos não funcionais que decorrem de particularidades
 
 Campo|Valor
 ---|---
-Versão|0.1
-Data|2026-04-17
+Versão|0.2
+Data|2026-04-23
 Status|Proposto
 Autoria|Guardline
 
@@ -17,6 +17,7 @@ Autoria|Guardline
 
 Versão|Data|Autor|Alterações
 ---|---|---|---
+0.2|2026-04-23|Guardline|Atualização de `SEG-WHL-002` e `SEG-WHL-003` para explicitar a hierarquia entre validade do link (72h default configurável) e sessões do cadastro: múltiplas sessões interrompidas são permitidas dentro da validade; uma única sessão completa encerra o ciclo e invalida o link permanentemente, em simetria com `SEG-TKN-005..008`. Cross-ref a H-41.
 0.1|2026-04-17|Guardline|Versão inicial. 15 requisitos para o canal Parceiro organizados em 6 áreas (segregação de visibilidade, segurança do link whitelabel, integração com Portal, dependências Travelex, auditoria, LGPD). Canais B2C e Comercial reservados para iteração futura.
 
 ## 11.1 Apresentação
@@ -52,13 +53,13 @@ O canal Parceiro (B2B2C) opera em dois modos principais, iframe direto no Portal
 
 - Aplicabilidade: Parceiro.
 - Nível: MUST.
-- Enunciado: o link whitelabel DEVE ter validade temporal configurável pela Travelex por parceiro ou globalmente, com valor padrão de 72 horas. Transcorrida a validade, o token DEVE ser marcado como expirado e nenhum acesso subsequente DEVE ser permitido.
+- Enunciado: o link whitelabel DEVE ter validade temporal configurável pela Travelex por parceiro ou globalmente, com valor padrão de 72 horas. Durante a validade, o cliente PODE iniciar múltiplas sessões interrompidas do ONP (por exemplo, timeout por inatividade, fechamento do navegador, queda de rede); cada sessão individual segue o ciclo definido em `SEG-TKN-005`. Transcorrida a validade do link sem conclusão, o token DEVE ser marcado como expirado e nenhum acesso subsequente DEVE ser permitido. Cross-ref: `registros/pendencias.md` H-41.
 
 #### SEG-WHL-003 Uso único e invalidação em estado terminal
 
 - Aplicabilidade: Parceiro.
 - Nível: MUST.
-- Enunciado: o token do link whitelabel DEVE ser invalidado em estado terminal do caso (aprovado, não autorizado, bloqueado, expirado). Acesso com token inválido DEVE retornar mensagem genérica de sessão inválida, sem revelar o motivo real da invalidação.
+- Enunciado: o link whitelabel DEVE ser invalidado permanentemente quando uma sessão completa do ONP for concluída (aprovado, não autorizado, bloqueado), em simetria com `SEG-TKN-007`. Sessões interrompidas antes da conclusão NÃO invalidam o link e permitem retomada em nova sessão dentro da janela de validade. Acesso com token inválido DEVE retornar mensagem genérica de sessão inválida, sem revelar o motivo real da invalidação.
 
 #### SEG-WHL-004 Registro de acesso ao link
 

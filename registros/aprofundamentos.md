@@ -4,30 +4,47 @@ Temas cuja cobertura estrutural foi intencionalmente reduzida, com detalhamento 
 
 ## Controle do documento
 
-| Campo | Valor |
-|---|---|
-| Versão | 0.1 |
-| Data | 2026-04-17 |
-| Status | Em elaboração |
-| Autoria | Guardline |
+Campo|Valor
+---|---
+Versão|0.2
+Data|2026-04-23
+Status|Em elaboração
+Autoria|Guardline
 
 ## Histórico de alterações
 
-| Versão | Data | Autor | Alterações |
-|---|---|---|---|
-| 0.1 | 2026-04-17 | Guardline | Versão inicial. Consolidação do antigo DRNF Anexo K (9 aprofundamentos K.1 a K.9) com os itens de natureza aprofundamento originados no IDD. |
+Versão|Data|Autor|Alterações
+---|---|---|---
+0.2|2026-04-23|Guardline|Expansão de K.1 absorvendo o catálogo de 9 códigos de erro do iframe antes preservado no corpo do DRNF em `INT-ERR-008`. O DRNF passa a referenciar este aprofundamento para o catálogo específico; o requisito estrutural (envelope canônico e obrigação de catálogo versionado) permanece no DRNF.
+0.1|2026-04-17|Guardline|Versão inicial. Consolidação do antigo DRNF Anexo K (9 aprofundamentos K.1 a K.9) com os itens de natureza aprofundamento originados no IDD.
 
 ## DRNF
 
 ### K.1 Catálogo completo de erros por domínio
 
-O DRNF preserva o catálogo em uso no iframe (`INT-ERR-008`) e define o envelope canônico de erro (`INT-ERR-003`), mas não normaliza um catálogo completo por domínio.
+O DRNF define o envelope canônico de erro (`INT-ERR-003`) e exige que a Guardline mantenha catálogo versionado dos códigos em uso, mas não normaliza ainda um catálogo completo por domínio. O bloco abaixo preserva o catálogo atualmente em uso na superfície do iframe, absorvido do corpo anterior de `INT-ERR-008` na revisão 0.2 do DRNF.
 
-| Aspecto | Situação |
-|---|---|
-| Motivo do adiamento | A normalização completa exige levantamento detalhado de todos os caminhos de erro em API Guardline, webhooks, ONP, CMP, integração com bureaux, integração com Travelex, motor FPP, OCR IA, Kevin IA. |
-| Forma esperada da entrega subsequente | Documento dedicado com catálogo por domínio (auth, validação, integração Travelex, bureaux, biometria, upload, regras de negócio, PLD, mesa), incluindo código semântico, código HTTP associado, mensagem cliente-safe, mensagem interna para log, remediação recomendada e referência ao requisito do DRNF que o fundamenta. |
-| Critério de conclusão | Catálogo exposto em canal acessível à Travelex e referência cruzada a partir do DRNF. |
+Aspecto|Situação
+---|---
+Motivo do adiamento|A normalização completa exige levantamento detalhado de todos os caminhos de erro em API Guardline, webhooks, ONP, CMP, integração com bureaux, integração com Travelex, motor FPP, OCR IA, Kevin IA.
+Forma esperada da entrega subsequente|Documento dedicado com catálogo por domínio (auth, validação, integração Travelex, bureaux, biometria, upload, regras de negócio, PLD, mesa), incluindo código semântico, código HTTP associado, mensagem cliente-safe, mensagem interna para log, remediação recomendada e referência ao requisito do DRNF que o fundamenta.
+Critério de conclusão|Catálogo exposto em canal acessível à Travelex e referência cruzada a partir do DRNF.
+
+#### Catálogo atual em uso no iframe (preservado do RNF anterior)
+
+Códigos retornados pelo ONP ao container Travelex via PostMessage `error` e em payloads de erro da API Guardline associados à superfície do iframe. Preservados como base do futuro catálogo completo.
+
+Código|Significado|Remediação recomendada
+---|---|---
+`camera_denied`|Cliente negou permissão de câmera ao navegador|Orientação de habilitar permissão; bloqueio de fluxo em biometria obrigatória
+`camera_not_found`|Dispositivo não expõe câmera disponível|Orientação para alternar dispositivo; bloqueio em fluxo com biometria
+`permission_not_granted`|Permissão obrigatória não concedida (sensores em mobile, microfone quando aplicável)|Orientação de habilitar permissão; bloqueio conforme `SEG-DVC-006`
+`api_unavailable`|API Guardline inacessível ou retornando 5xx sistemático|Retry com backoff pelo ONP; mensagem orientativa ao cliente
+`sdk_load_failed`|SDK do provedor de biometria falhou em carregar|Retry limitado; escalonamento a alerta S2 se persistente
+`token_invalid`|Token de sessão não válido ou malformado|Sessão encerrada; orientação para reiniciar fluxo
+`token_expired`|Token de sessão expirou por tempo ou por estado terminal|Sessão encerrada; retomada com link válido quando aplicável
+`session_completed`|Sessão terminal (approved, rejected, blocked)|Exibição de estado final; sem ação adicional
+`network_error`|Erro genérico de rede entre cliente e ONP|Retry automático; mensagem orientativa conforme `PRF-NET-003..004`
 
 ### K.2 Governança de modelos de inteligência artificial
 
