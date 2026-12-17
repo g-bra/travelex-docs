@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD013 MD033 MD041 -->
+
 ## Why
 
 <!-- 1 to 3 sentences: the problem, not the diff. -->
@@ -7,14 +9,15 @@ Plane: ABC-123
 ## How to verify
 
 | Scenario | Evidence (named test, or command run) | Result |
-|---|---|---|
-| | | |
+| -------- | ------------------------------------- | ------ |
+|          |                                       |        |
 
 <!-- One row per acceptance scenario of the issue, with at least one where something goes wrong. Say where it ran (local, CI, dev). "Tests pass" is not evidence. -->
 
 ## After merge
 
 <!-- "Revert." is enough for ordinary code and docs. When this PR touches config, migrations, realms, values, charts or secrets: the environment, the ordered steps, who runs each, and the preflight result on the final base. -->
+
 Revert.
 
 <details>
